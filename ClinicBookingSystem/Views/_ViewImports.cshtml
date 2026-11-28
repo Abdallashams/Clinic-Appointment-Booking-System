@@ -1,7 +1,10 @@
 ﻿@using ClinicBookingSystem
+@using ClinicBookingSystem.Language
 @using ClinicBookingSystem.Models
 @using ClinicBookingSystem.ModelVM.User
 @using ClinicBookingSystem.ModelVM.AvailabilitySlot
 @using ClinicBookingSystem.ModelVM.Appointment
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResourse> SharedLocalizer
 
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

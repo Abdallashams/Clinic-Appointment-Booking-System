@@ -1,6 +1,8 @@
 ﻿@model List<GetAllDoctorVM>
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResourse> L
 @{
-    ViewData["Title"] = "Find a Doctor";
+    ViewData["Title"] = L["Nav_FindDoctor"];
 }
 
 <style>
@@ -222,13 +224,13 @@
 
 <div class="page-head">
     <div>
-        <h2><i class="bi bi-people-fill"></i> Find a Doctor</h2>
-        <p>@Model.Count doctor(s) in the directory.</p>
+        <h2><i class="bi bi-people-fill"></i> @L["Nav_FindDoctor"]</h2>
+        <p>@L["Doctor_Index_Count", Model.Count]</p>
     </div>
     @if (User.IsInRole("Admin"))
     {
         <a class="btn btn-add" asp-controller="Doctor" asp-action="Create">
-            <i class="bi bi-person-plus-fill"></i> Add Doctor
+            <i class="bi bi-person-plus-fill"></i> @L["Doctor_Index_Add"]
         </a>
     }
 </div>
@@ -237,8 +239,8 @@
 {
     <div class="empty-box">
         <i class="bi bi-person-dash"></i>
-        <div class="fw-semibold" style="color: var(--navy);">No doctors found</div>
-        <div>Add the first doctor to get started.</div>
+        <div class="fw-semibold" style="color: var(--navy);">@L["Doctor_Index_EmptyTitle"]</div>
+        <div>@L["Doctor_Index_EmptyText"]</div>
     </div>
 }
 else
@@ -266,7 +268,7 @@ else
                     <p class="doc-bio">@bio</p>
 
                     <div class="doc-meta">
-                        <span><i class="bi bi-clock"></i> @d.ConsultationDurationMinutes min consultation</span>
+                        <span><i class="bi bi-clock"></i> @L["Doctor_Index_Consultation", d.ConsultationDurationMinutes]</span>
                         <span><i class="bi bi-telephone"></i> @d.PhoneNumber</span>
                         <span><i class="bi bi-envelope"></i> @d.Email</span>
                     </div>
@@ -274,28 +276,28 @@ else
                     <div class="mt-3">
                         @if (d.IsActive)
                         {
-                            <span class="status-badge status-on"><i class="bi bi-check-circle"></i> Active</span>
+                            <span class="status-badge status-on"><i class="bi bi-check-circle"></i> @L["Common_Active"]</span>
                         }
                         else
                         {
-                            <span class="status-badge status-off"><i class="bi bi-pause-circle"></i> Inactive</span>
+                            <span class="status-badge status-off"><i class="bi bi-pause-circle"></i> @L["Common_Inactive"]</span>
                         }
                     </div>
 
-                    @if(User.IsInRole("Patient"))
+                    @if (User.IsInRole("Patient"))
                     {
-                     <div class="d-flex gap-2 mt-3">
+                        <div class="d-flex gap-2 mt-3">
                             <a class="btn btn-book flex-fill d-inline-flex align-items-center justify-content-center gap-2" asp-controller="Appointment" asp-action="Create" asp-route-doctorId="@d.Id">
-                            <i class="bi bi-calendar-check"></i> Book
-                        </a>
-                     </div>
+                                <i class="bi bi-calendar-check"></i> @L["Doctor_Index_Book"]
+                            </a>
+                        </div>
                     }
 
                     @if (User.IsInRole("Admin"))
                     {
                         <div class="d-flex gap-2 mt-2">
                             <a class="btn btn-edit flex-fill" asp-controller="Doctor" asp-action="Update" asp-route-id="@d.Id">
-                                <i class="bi bi-pencil"></i> Edit
+                                <i class="bi bi-pencil"></i> @L["Common_Edit"]
                             </a>
                         </div>
                         <div class="d-flex gap-2 mt-2">
@@ -303,19 +305,19 @@ else
                                 <button type="submit" class="btn btn-toggle">
                                     @if (d.IsActive)
                                     {
-                                        <span><i class="bi bi-pause-circle"></i> Deactivate</span>
+                                        <span><i class="bi bi-pause-circle"></i> @L["Doctor_Index_Deactivate"]</span>
                                     }
                                     else
                                     {
-                                        <span><i class="bi bi-play-circle"></i> Activate</span>
+                                        <span><i class="bi bi-play-circle"></i> @L["Doctor_Index_Activate"]</span>
                                     }
                                 </button>
                             </form>
 
                             <form asp-controller="Doctor" asp-action="Delete" asp-route-id="@d.Id" method="post" class="card-form"
-                                  onsubmit="return confirm('Delete this doctor? This cannot be undone.');">
+                                  onsubmit="return confirm('@L["Doctor_Index_DeleteConfirm"]');">
                                 <button type="submit" class="btn btn-delete">
-                                    <i class="bi bi-trash"></i> Delete
+                                    <i class="bi bi-trash"></i> @L["Common_Delete"]
                                 </button>
                             </form>
                         </div>

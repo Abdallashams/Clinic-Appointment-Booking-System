@@ -1,6 +1,9 @@
+using ClinicBookingSystem.Language;
 using ClinicBookingSystem.Services.Implementation;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace ClinicBookingSystem
 {
@@ -9,8 +12,14 @@ namespace ClinicBookingSystem
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            builder.Services.AddControllersWithViews();
+            //LCALIZATION   
+            builder.Services.AddControllersWithViews()
+           .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)
+            .AddDataAnnotationsLocalization(options =>
+            {
+                options.DataAnnotationLocalizerProvider = (type, factory) =>
+                factory.Create(typeof(SharedResourse));
+            });
 
             builder.Services.AddDbContext<ClinicDbContext>(options =>
                 options.UseSqlServer(
@@ -72,8 +81,30 @@ namespace ClinicBookingSystem
                 app.UseRouting();
                 app.UseAuthentication();
                 app.UseAuthorization();
+            //localization middlware
 
-                app.MapControllerRoute(
+            var supportedCultures = new[]
+            {
+                new CultureInfo("ar-EG"),
+                new CultureInfo("en-US")
+            };
+
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en-US"),
+
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures,
+
+                RequestCultureProviders = new List<IRequestCultureProvider>
+                {
+                    new QueryStringRequestCultureProvider(),
+                    new CookieRequestCultureProvider()
+                }
+            });
+
+
+            app.MapControllerRoute(
                     name: "default",
                     pattern: "{controller=Account}/{action=Register}/{id?}");
 

@@ -1,6 +1,8 @@
 ﻿@model List<GetAllDoctorVM>
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResourse> L
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = L["Nav_Home"];
 
     // ---- Real-data preparation (plain loops, no LINQ — same rule as the other views) ----
     var activeDoctors = new List<GetAllDoctorVM>();
@@ -19,7 +21,7 @@
     var specialtyDescriptions = new Dictionary<string, string?>();
     foreach (var d in activeDoctors)
     {
-        var name = string.IsNullOrWhiteSpace(d.SpecialtyName) ? "General" : d.SpecialtyName!;
+        var name = string.IsNullOrWhiteSpace(d.SpecialtyName) ? L["Home_Spec_General"].Value : d.SpecialtyName!;
         if (!specialtyCounts.ContainsKey(name))
         {
             specialtyNames.Add(name);
@@ -78,30 +80,28 @@
     <!-- ============ HERO ============ -->
     <section class="row align-items-center g-4">
         <div class="col-lg-6">
-            <h1 class="hero-title">Your health,<br />one appointment <span class="text-teal">away.</span></h1>
+            <h1 class="hero-title">@L["Home_HeroTitle_Line1"]<br />@L["Home_HeroTitle_Line2"] <span class="text-teal">@L["Home_HeroTitle_Teal"]</span></h1>
             <p class="hero-lead mt-3">
-                ClinicCare connects patients with specialist doctors. Pick a specialty, check the
-                doctor's real weekly schedule, and book a time slot — your visit starts as
-                <strong class="text-teal">Pending</strong> and the doctor confirms it.
+                @L["Home_HeroLead_Part1"] <strong class="text-teal">@L["Status_Pending"]</strong> @L["Home_HeroLead_Part2"]
             </p>
             <div class="mt-4">
                 <a asp-controller="Doctor" asp-action="Index" class="btn-find">
-                    <i class="bi bi-search"></i> Find a Doctor
+                    <i class="bi bi-search"></i> @L["Nav_FindDoctor"]
                 </a>
             </div>
             <ul class="hero-checks">
-                <li><i class="bi bi-check-lg"></i> Real availability slots</li>
-                <li><i class="bi bi-check-lg"></i> Doctor-confirmed visits</li>
-                <li><i class="bi bi-check-lg"></i> Full visit history</li>
+                <li><i class="bi bi-check-lg"></i> @L["Home_Check_Slots"]</li>
+                <li><i class="bi bi-check-lg"></i> @L["Home_Check_Confirmed"]</li>
+                <li><i class="bi bi-check-lg"></i> @L["Home_Check_History"]</li>
             </ul>
         </div>
         <div class="col-lg-6">
             <div class="hero-photo">
-                <img src="~/StaticImage/Doctors.webp" alt="Doctor consulting a patient" onerror="this.remove()" />
-                <span class="hero-badge"><i class="bi bi-shield-check"></i> Trusted care</span>
+                <img src="~/StaticImage/Doctors.webp" alt="@L["Home_HeroPhotoAlt"]" onerror="this.remove()" />
+                <span class="hero-badge"><i class="bi bi-shield-check"></i> @L["Home_HeroBadge"]</span>
                 <div class="hero-next">
-                    <div class="next-title"><i class="bi bi-calendar-check"></i> Next available today</div>
-                    <p>Doctors publish weekly AvailabilitySlots — pick any open time and it is yours.</p>
+                    <div class="next-title"><i class="bi bi-calendar-check"></i> @L["Home_HeroNext_Title"]</div>
+                    <p>@L["Home_HeroNext_Text"]</p>
                 </div>
             </div>
         </div>
@@ -110,38 +110,38 @@
     <!-- ============ STATS (real counts: doctors/specialties from the model, appointments/patients from ViewBag) ============ -->
     <section class="section">
         <div class="row g-3">
-            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@activeDoctors.Count</div><div class="lbl">Specialist doctors</div></div></div>
-            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@specialtyNames.Count</div><div class="lbl">Specialties</div></div></div>
-            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@appointmentsCount</div><div class="lbl">Appointments booked</div></div></div>
-            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@patientsCount</div><div class="lbl">Registered patients</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@activeDoctors.Count</div><div class="lbl">@L["Home_Stat_Doctors"]</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@specialtyNames.Count</div><div class="lbl">@L["Home_Stat_Specialties"]</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@appointmentsCount</div><div class="lbl">@L["Home_Stat_Appointments"]</div></div></div>
+            <div class="col-6 col-lg-3"><div class="stat-card"><div class="num">@patientsCount</div><div class="lbl">@L["Home_Stat_Patients"]</div></div></div>
         </div>
     </section>
 
     <!-- ============ BROWSE BY SPECIALTY (real — grouped from the active doctors in the model) ============ -->
     <section class="section">
         <div class="section-head">
-            <h2>Browse by specialty</h2>
-            <p>Every specialty is a row in the Specialties table — each doctor belongs to exactly one. Tap a specialty card to open the doctors directory.</p>
+            <h2>@L["Home_Spec_Title"]</h2>
+            <p>@L["Home_Spec_Sub"]</p>
         </div>
         <div class="row g-3">
             @if (specialtyNames.Count == 0)
             {
                 <div class="col-12">
-                    <div class="empty-note">No specialties yet — they will appear here as soon as doctors are added.</div>
+                    <div class="empty-note">@L["Home_Spec_Empty"]</div>
                 </div>
             }
             @foreach (var name in specialtyNames)
             {
                 var icon = specialtyIcons.ContainsKey(name) ? specialtyIcons[name] : "bi-stethoscope";
                 var desc = specialtyDescriptions[name];
-                if (string.IsNullOrWhiteSpace(desc)) { desc = "Meet the doctors in this specialty."; }
+                if (string.IsNullOrWhiteSpace(desc)) { desc = L["Home_Spec_FallbackDesc"].Value; }
                 var count = specialtyCounts[name];
                 <div class="col-md-6 col-lg-4">
                     <a class="spec-card" asp-controller="Doctor" asp-action="Index">
                         <div class="spec-ico"><i class="bi @icon"></i></div>
                         <h3>@name</h3>
                         <p>@desc</p>
-                        <span class="spec-link"><i class="bi bi-stethoscope"></i> @count @(count == 1 ? "doctor" : "doctors") — view &amp; book</span>
+                        <span class="spec-link"><i class="bi bi-stethoscope"></i> @count @(count == 1 ? L["Home_Spec_DoctorSingular"] : L["Home_Spec_DoctorPlural"]) — @L["Home_ViewBook"]</span>
                     </a>
                 </div>
             }
@@ -151,32 +151,32 @@
     <!-- ============ HOW BOOKING WORKS ============ -->
     <section class="section">
         <div class="section-head">
-            <h2>How booking works</h2>
-            <p>The same flow the ASP.NET backend will run — each step maps to the tables it touches.</p>
+            <h2>@L["Home_How_Title"]</h2>
+            <p>@L["Home_How_Sub"]</p>
         </div>
         <div class="row g-3">
             <div class="col-md-4">
                 <div class="step-card">
                     <div class="step-num">1</div>
-                    <h3>Create your account</h3>
-                    <p>Register with your Gmail address and pick your role — Patient, Doctor or Admin. Identity creates your user and links the role for you.</p>
-                    <div class="step-db">Writes → <code>AspNetUsers</code> + <code>AspNetUserRoles</code></div>
+                    <h3>@L["Home_Step1_Title"]</h3>
+                    <p>@L["Home_Step1_Text"]</p>
+                    <div class="step-db">@L["Home_Step_DB_Writes"] <code>AspNetUsers</code> + <code>AspNetUserRoles</code></div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="step-card">
                     <div class="step-num">2</div>
-                    <h3>Pick a doctor &amp; a slot</h3>
-                    <p>Doctors publish a weekly schedule. Choose a date and one of the free times generated from that day's availability slot.</p>
-                    <div class="step-db">Reads → <code>Doctors</code> + <code>AvailabilitySlots</code></div>
+                    <h3>@L["Home_Step2_Title"]</h3>
+                    <p>@L["Home_Step2_Text"]</p>
+                    <div class="step-db">@L["Home_Step_DB_Reads"] <code>Doctors</code> + <code>AvailabilitySlots</code></div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="step-card">
                     <div class="step-num">3</div>
-                    <h3>Doctor confirms your visit</h3>
-                    <p>Your booking is saved as <strong class="text-teal">Pending</strong>. The doctor confirms it, and on the day it becomes <strong class="text-teal">Completed</strong> — or either side can cancel.</p>
-                    <div class="step-db">Writes → <code>Appointments</code> (Status)</div>
+                    <h3>@L["Home_Step3_Title"]</h3>
+                    <p>@L["Home_Step3_Text_Part1"] <strong class="text-teal">@L["Status_Pending"]</strong>@L["Home_Step3_Text_Part2"] <strong class="text-teal">@L["Status_Completed"]</strong> @L["Home_Step3_Text_Part3"]</p>
+                    <div class="step-db">@L["Home_Step_DB_Writes"] <code>Appointments</code> (Status)</div>
                 </div>
             </div>
         </div>
@@ -185,69 +185,69 @@
     <!-- ============ HEALTH TIPS (static editorial content — not database data) ============ -->
     <section class="section">
         <div class="section-head">
-            <h2>Health tips</h2>
-            <p>Small habits, real difference — a few things our doctors wish every patient knew.</p>
+            <h2>@L["Home_Tips_Title"]</h2>
+            <p>@L["Home_Tips_Sub"]</p>
         </div>
         <div class="row g-3">
             <div class="col-md-6 col-lg-4">
                 <div class="tip-card">
                     <div class="tip-ico"><i class="bi bi-droplet"></i></div>
-                    <h3>Stay hydrated</h3>
-                    <p>Aim for 6–8 glasses of water a day. Your kidneys, skin and energy levels all feel the difference.</p>
+                    <h3>@L["Home_Tip_Hydration_Title"]</h3>
+                    <p>@L["Home_Tip_Hydration_Text"]</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="tip-card">
                     <div class="tip-ico"><i class="bi bi-moon-stars"></i></div>
-                    <h3>Sleep 7–9 hours</h3>
-                    <p>Regular sleep repairs the body and sharpens memory. Keep a fixed bedtime — even on weekends.</p>
+                    <h3>@L["Home_Tip_Sleep_Title"]</h3>
+                    <p>@L["Home_Tip_Sleep_Text"]</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="tip-card">
                     <div class="tip-ico"><i class="bi bi-bicycle"></i></div>
-                    <h3>Move every day</h3>
-                    <p>Just 30 minutes of walking a day lowers the risk of heart disease and diabetes.</p>
+                    <h3>@L["Home_Tip_Move_Title"]</h3>
+                    <p>@L["Home_Tip_Move_Text"]</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="tip-card">
                     <div class="tip-ico"><i class="bi bi-basket"></i></div>
-                    <h3>Eat the rainbow</h3>
-                    <p>Fill half your plate with vegetables and fruit of different colors — each color brings different vitamins.</p>
+                    <h3>@L["Home_Tip_Food_Title"]</h3>
+                    <p>@L["Home_Tip_Food_Text"]</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="tip-card">
                     <div class="tip-ico"><i class="bi bi-capsule"></i></div>
-                    <h3>Take medicine on time</h3>
-                    <p>Finish the full course your doctor prescribed, and never share prescriptions or doses with others.</p>
+                    <h3>@L["Home_Tip_Medicine_Title"]</h3>
+                    <p>@L["Home_Tip_Medicine_Text"]</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="tip-card">
                     <div class="tip-ico"><i class="bi bi-shield-plus"></i></div>
-                    <h3>Don't skip checkups</h3>
-                    <p>A yearly checkup catches blood pressure, sugar and cholesterol problems early — when they are easiest to treat.</p>
+                    <h3>@L["Home_Tip_Checkups_Title"]</h3>
+                    <p>@L["Home_Tip_Checkups_Text"]</p>
                 </div>
             </div>
         </div>
 
         <div class="prep-card">
-            <h3><i class="bi bi-clipboard2-check"></i> Before your visit</h3>
+            <h3><i class="bi bi-clipboard2-check"></i> @L["Home_Prep_Title"]</h3>
             <div class="row">
                 <div class="col-md-6">
                     <ul class="prep-list">
-                        <li><i class="bi bi-check-circle-fill"></i> Arrive 10 minutes early, with your ID.</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Bring a list of the medicines you currently take.</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Write down your symptoms — and when they started.</li>
+                        <li><i class="bi bi-check-circle-fill"></i> @L["Home_Prep_Arrive"]</li>
+                        <li><i class="bi bi-check-circle-fill"></i> @L["Home_Prep_Meds"]</li>
+                        <li><i class="bi bi-check-circle-fill"></i> @L["Home_Prep_Symptoms"]</li>
                     </ul>
                 </div>
                 <div class="col-md-6">
                     <ul class="prep-list">
-                        <li><i class="bi bi-check-circle-fill"></i> Bring previous reports or scans if you have them.</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Tell the doctor about any allergies you know of.</li>
-                        <li><i class="bi bi-check-circle-fill"></i> Booked by mistake? Cancel from My Appointments so the slot frees up for someone else.</li>
+                        <li><i class="bi bi-check-circle-fill"></i> @L["Home_Prep_Reports"]</li>
+                        <li><i class="bi bi-check-circle-fill"></i> @L["Home_Prep_Allergies"]</li>
+                        <li><i class="bi bi-check-circle-fill"></i> @L["Home_Prep_Mistake"]</li>
                     </ul>
                 </div>
             </div>
@@ -257,14 +257,14 @@
     <!-- ============ MEET OUR DOCTORS (real — the active doctors from the model) ============ -->
     <section class="section">
         <div class="section-head">
-            <h2>Meet our doctors</h2>
-            <p>A doctor profile is a Doctors row linked 1-to-1 with a user account and one specialty.</p>
+            <h2>@L["Home_Doctors_Title"]</h2>
+            <p>@L["Home_Doctors_Sub"]</p>
         </div>
         <div class="row g-3">
             @if (activeDoctors.Count == 0)
             {
                 <div class="col-12">
-                    <div class="empty-note">No doctors available yet — please check back soon.</div>
+                    <div class="empty-note">@L["Home_Doctors_Empty"]</div>
                 </div>
             }
             @foreach (var d in activeDoctors)
@@ -278,10 +278,10 @@
                                 <img class="avatar-img" src="@Url.Content(DoctorPhoto(d))" alt="@d.FullName" onerror="this.remove()" />
                             }
                         </div>
-                        <h3>Dr. @d.FullName</h3>
+                        <h3>@L["Home_Doctor_Prefix"]@d.FullName</h3>
                         <div class="doc-spec">@d.SpecialtyName</div>
-                        <p>@(string.IsNullOrWhiteSpace(d.Bio) ? "Specialist in " + d.SpecialtyName + "." : d.Bio)</p>
-                        <a class="btn-book" asp-controller="Appointment" asp-action="Create" asp-route-doctorId="@d.Id">View &amp; book <i class="bi bi-arrow-right"></i></a>
+                        <p>@(string.IsNullOrWhiteSpace(d.Bio) ? L["Home_Doctor_BioFallback", d.SpecialtyName ?? ""].Value : d.Bio)</p>
+                        <a class="btn-book" asp-controller="Appointment" asp-action="Create" asp-route-doctorId="@d.Id">@L["Home_ViewBook"] <i class="bi bi-arrow-right"></i></a>
                     </div>
                 </div>
             }
@@ -291,48 +291,48 @@
     <!-- ============ FAQ (static — answers match the real booking flow) ============ -->
     <section class="section">
         <div class="section-head">
-            <h2>Common questions</h2>
-            <p>Everything a first-time patient usually asks before booking.</p>
+            <h2>@L["Home_Faq_Title"]</h2>
+            <p>@L["Home_Faq_Sub"]</p>
         </div>
         <div class="accordion faq" id="homeFaq">
             <div class="accordion-item">
                 <h3 class="accordion-header">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How do I book an appointment?</button>
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">@L["Home_Faq_Q1"]</button>
                 </h3>
                 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#homeFaq">
-                    <div class="accordion-body">Create your account, pick a doctor, then choose a date and one of the free times from the doctor's weekly schedule. Your visit is saved right away as <strong>Pending</strong>.</div>
+                    <div class="accordion-body">@L["Home_Faq_A1_Part1"] <strong>@L["Status_Pending"]</strong>.</div>
                 </div>
             </div>
             <div class="accordion-item">
                 <h3 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">What does Pending mean?</button>
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">@L["Home_Faq_Q2"]</button>
                 </h3>
                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
-                    <div class="accordion-body">The doctor has not confirmed your visit yet. Once confirmed it shows as <strong>Confirmed</strong>, and after the visit takes place it becomes <strong>Completed</strong>.</div>
+                    <div class="accordion-body">@L["Home_Faq_A2_Part1"] <strong>@L["Status_Confirmed"]</strong>@L["Home_Faq_A2_Part2"] <strong>@L["Status_Completed"]</strong>.</div>
                 </div>
             </div>
             <div class="accordion-item">
                 <h3 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">How can I cancel a visit?</button>
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">@L["Home_Faq_Q3"]</button>
                 </h3>
                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
-                    <div class="accordion-body">Open <strong>My Appointments</strong> and cancel any Pending or Confirmed visit. Need a different time? Cancel and book again — the new time is checked against the doctor's real availability.</div>
+                    <div class="accordion-body">@L["Home_Faq_A3_Part1"] <strong>@L["Nav_MyAppointments"]</strong> @L["Home_Faq_A3_Part2"]</div>
                 </div>
             </div>
             <div class="accordion-item">
                 <h3 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Can I book for a family member?</button>
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">@L["Home_Faq_Q4"]</button>
                 </h3>
                 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
-                    <div class="accordion-body">Every booking is tied to the account that made it, so each patient books from their own account — that keeps everyone's visit history separate and private.</div>
+                    <div class="accordion-body">@L["Home_Faq_A4"]</div>
                 </div>
             </div>
             <div class="accordion-item">
                 <h3 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">What should I bring to my visit?</button>
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">@L["Home_Faq_Q5"]</button>
                 </h3>
                 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
-                    <div class="accordion-body">Your ID, a list of the medicines you take, and any previous reports or scans — the checklist in the Health Tips section above covers it all.</div>
+                    <div class="accordion-body">@L["Home_Faq_A5"]</div>
                 </div>
             </div>
         </div>
@@ -341,11 +341,10 @@
     <!-- ============ CTA ============ -->
     <section class="section">
         <div class="cta-band">
-            <h2>Ready to see a doctor?</h2>
-            <p>Real doctors, real weekly schedules, and a booking that takes less than a minute. Your first appointment is one click away.</p>
-            <a asp-controller="Doctor" asp-action="Index" class="btn-cta"><i class="bi bi-search"></i> Find a Doctor</a>
+            <h2>@L["Home_Cta_Title"]</h2>
+            <p>@L["Home_Cta_Text"]</p>
+            <a asp-controller="Doctor" asp-action="Index" class="btn-cta"><i class="bi bi-search"></i> @L["Nav_FindDoctor"]</a>
         </div>
     </section>
 
 </div>
-

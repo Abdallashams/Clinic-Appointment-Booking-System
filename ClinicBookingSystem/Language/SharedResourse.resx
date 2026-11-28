@@ -1,0 +1,1077 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_BrandTag" xml:space="preserve">
+    <value>Appointment Booking System</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_FindDoctor" xml:space="preserve">
+    <value>Find a Doctor</value>
+  </data>
+  <data name="Nav_MySchedule" xml:space="preserve">
+    <value>My Schedule</value>
+  </data>
+  <data name="Nav_AddSlot" xml:space="preserve">
+    <value>Add Slot</value>
+  </data>
+  <data name="Nav_MyAppointments" xml:space="preserve">
+    <value>My Appointments</value>
+  </data>
+  <data name="Nav_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Nav_Doctors" xml:space="preserve">
+    <value>Doctors</value>
+  </data>
+  <data name="Nav_AllAppointments" xml:space="preserve">
+    <value>All Appointments</value>
+  </data>
+  <data name="Nav_AddDoctorSlot" xml:space="preserve">
+    <value>Add Doctor Slot</value>
+  </data>
+  <data name="Nav_Hello" xml:space="preserve">
+    <value>Hello, {0}!</value>
+  </data>
+  <data name="Nav_Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Nav_CreateAccount" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="Nav_ToggleNav" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="Footer_About" xml:space="preserve">
+    <value>Clinic Appointment Booking System — book visits, follow up with your doctors.</value>
+  </data>
+  <data name="Footer_Explore" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="Footer_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Footer_BuiltOn" xml:space="preserve">
+    <value>Built on</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© 2026 ClinicCare — Clinic Appointment System</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Common_Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Common_Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Common_Doctor" xml:space="preserve">
+    <value>Doctor</value>
+  </data>
+  <data name="Common_Patient" xml:space="preserve">
+    <value>Patient</value>
+  </data>
+  <data name="Common_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common_Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Common_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Common_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Common_DoctorName" xml:space="preserve">
+    <value>Doctor Name</value>
+  </data>
+  <data name="Common_DayOfWeek" xml:space="preserve">
+    <value>Day of Week</value>
+  </data>
+  <data name="Common_StartTime" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="Common_EndTime" xml:space="preserve">
+    <value>End Time</value>
+  </data>
+  <data name="Common_BackToList" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+  <data name="Common_BackToDoctors" xml:space="preserve">
+    <value>Back to Doctors</value>
+  </data>
+  <data name="Common_BackToAppointments" xml:space="preserve">
+    <value>Back to Appointments</value>
+  </data>
+  <data name="Common_SelectSpecialty" xml:space="preserve">
+    <value>-- Select specialty --</value>
+  </data>
+  <data name="Common_SelectDoctor" xml:space="preserve">
+    <value>-- Select doctor --</value>
+  </data>
+  <data name="Common_Min" xml:space="preserve">
+    <value>min</value>
+  </data>
+  <data name="Field_EmailAddress" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Field_PhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="Field_AppointmentDate" xml:space="preserve">
+    <value>Appointment Date</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Field_Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Auth_Eyebrow" xml:space="preserve">
+    <value>Trusted healthcare, simplified</value>
+  </data>
+  <data name="Auth_Login_HeroTitle" xml:space="preserve">
+    <value>Welcome back, your care continues.</value>
+  </data>
+  <data name="Auth_Login_HeroLead" xml:space="preserve">
+    <value>Sign in to view your upcoming appointments, book new visits, and follow up with your doctors — all in one place.</value>
+  </data>
+  <data name="Auth_Login_Feat1" xml:space="preserve">
+    <value>Your appointments, at a glance</value>
+  </data>
+  <data name="Auth_Login_Feat2" xml:space="preserve">
+    <value>Live doctor availability &amp; reminders</value>
+  </data>
+  <data name="Auth_Login_Feat3" xml:space="preserve">
+    <value>Your visits &amp; history, always at hand</value>
+  </data>
+  <data name="Auth_Login_Sub" xml:space="preserve">
+    <value>Enter your Gmail and password to continue.</value>
+  </data>
+  <data name="Auth_Login_GmailNote" xml:space="preserve">
+    <value>A Gmail address is required for this system.</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Auth_NoAccount" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="Auth_CreateOne" xml:space="preserve">
+    <value>Create one</value>
+  </data>
+  <data name="Auth_Register_HeroLead" xml:space="preserve">
+    <value>Create your account to book visits, follow up with your doctors, and manage all your appointments in one place.</value>
+  </data>
+  <data name="Auth_Register_Feat1" xml:space="preserve">
+    <value>Book appointments in under a minute</value>
+  </data>
+  <data name="Auth_Register_Title" xml:space="preserve">
+    <value>Create your account</value>
+  </data>
+  <data name="Auth_Register_Sub" xml:space="preserve">
+    <value>Join ClinicCare and start booking in seconds.</value>
+  </data>
+  <data name="Auth_RegisterAs" xml:space="preserve">
+    <value>Register as</value>
+  </data>
+  <data name="Auth_HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Auth_ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="Auth_PhEmail" xml:space="preserve">
+    <value>you@gmail.com</value>
+  </data>
+  <data name="Auth_PhFullName" xml:space="preserve">
+    <value>e.g. Ahmed Mohamed</value>
+  </data>
+  <data name="Auth_PhUsername" xml:space="preserve">
+    <value>ahmed.m</value>
+  </data>
+  <data name="Auth_PhPhone" xml:space="preserve">
+    <value>+20 100 000 0000</value>
+  </data>
+  <data name="Auth_Strength_Weak" xml:space="preserve">
+    <value>Weak</value>
+  </data>
+  <data name="Auth_Strength_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Auth_Strength_Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Auth_Strength_Strong" xml:space="preserve">
+    <value>Strong</value>
+  </data>
+  <data name="Valid_DoctorRequired" xml:space="preserve">
+    <value>Doctor is required</value>
+  </data>
+  <data name="Valid_DateRequired" xml:space="preserve">
+    <value>Appointment date is required</value>
+  </data>
+  <data name="Valid_StartTimeRequired" xml:space="preserve">
+    <value>Start time is required</value>
+  </data>
+  <data name="Valid_NotesMax" xml:space="preserve">
+    <value>Notes cannot exceed 500 characters</value>
+  </data>
+  <data name="Status_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Status_Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Status_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>Your health, one appointment away.</value>
+  </data>
+  <data name="Home_HeroLead" xml:space="preserve">
+    <value>ClinicCare connects patients with specialist doctors. Pick a specialty, check the doctor's real weekly schedule, and book a time slot — your visit starts as Pending and the doctor confirms it.</value>
+  </data>
+  <data name="Home_Check_Slots" xml:space="preserve">
+    <value>Real availability slots</value>
+  </data>
+  <data name="Home_Check_Confirmed" xml:space="preserve">
+    <value>Doctor-confirmed visits</value>
+  </data>
+  <data name="Home_Check_History" xml:space="preserve">
+    <value>Full visit history</value>
+  </data>
+  <data name="Home_HeroBadge" xml:space="preserve">
+    <value>Trusted care</value>
+  </data>
+  <data name="Home_HeroNext_Title" xml:space="preserve">
+    <value>Next available today</value>
+  </data>
+  <data name="Home_HeroNext_Text" xml:space="preserve">
+    <value>Doctors publish weekly AvailabilitySlots — pick any open time and it is yours.</value>
+  </data>
+  <data name="Home_HeroPhotoAlt" xml:space="preserve">
+    <value>Doctor consulting a patient</value>
+  </data>
+  <data name="Home_Stat_Doctors" xml:space="preserve">
+    <value>Specialist doctors</value>
+  </data>
+  <data name="Home_Stat_Specialties" xml:space="preserve">
+    <value>Specialties</value>
+  </data>
+  <data name="Home_Stat_Appointments" xml:space="preserve">
+    <value>Appointments booked</value>
+  </data>
+  <data name="Home_Stat_Patients" xml:space="preserve">
+    <value>Registered patients</value>
+  </data>
+  <data name="Home_Spec_Title" xml:space="preserve">
+    <value>Browse by specialty</value>
+  </data>
+  <data name="Home_Spec_Sub" xml:space="preserve">
+    <value>Every specialty is a row in the Specialties table — each doctor belongs to exactly one. Tap a specialty card to open the doctors directory.</value>
+  </data>
+  <data name="Home_Spec_Empty" xml:space="preserve">
+    <value>No specialties yet — they will appear here as soon as doctors are added.</value>
+  </data>
+  <data name="Home_Spec_FallbackDesc" xml:space="preserve">
+    <value>Meet the doctors in this specialty.</value>
+  </data>
+  <data name="Home_Spec_DoctorSingular" xml:space="preserve">
+    <value>doctor</value>
+  </data>
+  <data name="Home_Spec_DoctorPlural" xml:space="preserve">
+    <value>doctors</value>
+  </data>
+  <data name="Home_ViewBook" xml:space="preserve">
+    <value>View &amp; book</value>
+  </data>
+  <data name="Home_Spec_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Home_How_Title" xml:space="preserve">
+    <value>How booking works</value>
+  </data>
+  <data name="Home_How_Sub" xml:space="preserve">
+    <value>The same flow the ASP.NET backend will run — each step maps to the tables it touches.</value>
+  </data>
+  <data name="Home_Step1_Text" xml:space="preserve">
+    <value>Register with your Gmail address and pick your role — Patient, Doctor or Admin. Identity creates your user and links the role for you.</value>
+  </data>
+  <data name="Home_Step1_DB" xml:space="preserve">
+    <value>Writes → AspNetUsers + AspNetUserRoles</value>
+  </data>
+  <data name="Home_Step2_Title" xml:space="preserve">
+    <value>Pick a doctor &amp; a slot</value>
+  </data>
+  <data name="Home_Step2_Text" xml:space="preserve">
+    <value>Doctors publish a weekly schedule. Choose a date and one of the free times generated from that day's availability slot.</value>
+  </data>
+  <data name="Home_Step2_DB" xml:space="preserve">
+    <value>Reads → Doctors + AvailabilitySlots</value>
+  </data>
+  <data name="Home_Step3_Title" xml:space="preserve">
+    <value>Doctor confirms your visit</value>
+  </data>
+  <data name="Home_Step3_Text" xml:space="preserve">
+    <value>Your booking is saved as Pending. The doctor confirms it, and on the day it becomes Completed — or either side can cancel.</value>
+  </data>
+  <data name="Home_Step3_DB" xml:space="preserve">
+    <value>Writes → Appointments (Status)</value>
+  </data>
+  <data name="Home_Tips_Title" xml:space="preserve">
+    <value>Health tips</value>
+  </data>
+  <data name="Home_Tips_Sub" xml:space="preserve">
+    <value>Small habits, real difference — a few things our doctors wish every patient knew.</value>
+  </data>
+  <data name="Home_Tip_Hydration_Title" xml:space="preserve">
+    <value>Stay hydrated</value>
+  </data>
+  <data name="Home_Tip_Hydration_Text" xml:space="preserve">
+    <value>Aim for 6–8 glasses of water a day. Your kidneys, skin and energy levels all feel the difference.</value>
+  </data>
+  <data name="Home_Tip_Sleep_Title" xml:space="preserve">
+    <value>Sleep 7–9 hours</value>
+  </data>
+  <data name="Home_Tip_Sleep_Text" xml:space="preserve">
+    <value>Regular sleep repairs the body and sharpens memory. Keep a fixed bedtime — even on weekends.</value>
+  </data>
+  <data name="Home_Tip_Move_Title" xml:space="preserve">
+    <value>Move every day</value>
+  </data>
+  <data name="Home_Tip_Move_Text" xml:space="preserve">
+    <value>Just 30 minutes of walking a day lowers the risk of heart disease and diabetes.</value>
+  </data>
+  <data name="Home_Tip_Food_Title" xml:space="preserve">
+    <value>Eat the rainbow</value>
+  </data>
+  <data name="Home_Tip_Food_Text" xml:space="preserve">
+    <value>Fill half your plate with vegetables and fruit of different colors — each color brings different vitamins.</value>
+  </data>
+  <data name="Home_Tip_Medicine_Title" xml:space="preserve">
+    <value>Take medicine on time</value>
+  </data>
+  <data name="Home_Tip_Medicine_Text" xml:space="preserve">
+    <value>Finish the full course your doctor prescribed, and never share prescriptions or doses with others.</value>
+  </data>
+  <data name="Home_Tip_Checkups_Title" xml:space="preserve">
+    <value>Don't skip checkups</value>
+  </data>
+  <data name="Home_Tip_Checkups_Text" xml:space="preserve">
+    <value>A yearly checkup catches blood pressure, sugar and cholesterol problems early — when they are easiest to treat.</value>
+  </data>
+  <data name="Home_Prep_Title" xml:space="preserve">
+    <value>Before your visit</value>
+  </data>
+  <data name="Home_Prep_Arrive" xml:space="preserve">
+    <value>Arrive 10 minutes early, with your ID.</value>
+  </data>
+  <data name="Home_Prep_Meds" xml:space="preserve">
+    <value>Bring a list of the medicines you currently take.</value>
+  </data>
+  <data name="Home_Prep_Symptoms" xml:space="preserve">
+    <value>Write down your symptoms — and when they started.</value>
+  </data>
+  <data name="Home_Prep_Reports" xml:space="preserve">
+    <value>Bring previous reports or scans if you have them.</value>
+  </data>
+  <data name="Home_Prep_Allergies" xml:space="preserve">
+    <value>Tell the doctor about any allergies you know of.</value>
+  </data>
+  <data name="Home_Prep_Mistake" xml:space="preserve">
+    <value>Booked by mistake? Cancel from My Appointments so the slot frees up for someone else.</value>
+  </data>
+  <data name="Home_Doctors_Title" xml:space="preserve">
+    <value>Meet our doctors</value>
+  </data>
+  <data name="Home_Doctors_Sub" xml:space="preserve">
+    <value>A doctor profile is a Doctors row linked 1-to-1 with a user account and one specialty.</value>
+  </data>
+  <data name="Home_Doctors_Empty" xml:space="preserve">
+    <value>No doctors available yet — please check back soon.</value>
+  </data>
+  <data name="Home_Doctor_BioFallback" xml:space="preserve">
+    <value>Specialist in {0}.</value>
+  </data>
+  <data name="Home_Doctor_Prefix" xml:space="preserve">
+    <value>Dr. </value>
+  </data>
+  <data name="Home_Faq_Title" xml:space="preserve">
+    <value>Common questions</value>
+  </data>
+  <data name="Home_Faq_Sub" xml:space="preserve">
+    <value>Everything a first-time patient usually asks before booking.</value>
+  </data>
+  <data name="Home_Faq_Q1" xml:space="preserve">
+    <value>How do I book an appointment?</value>
+  </data>
+  <data name="Home_Faq_A1" xml:space="preserve">
+    <value>Create your account, pick a doctor, then choose a date and one of the free times from the doctor's weekly schedule. Your visit is saved right away as Pending.</value>
+  </data>
+  <data name="Home_Faq_Q2" xml:space="preserve">
+    <value>What does Pending mean?</value>
+  </data>
+  <data name="Home_Faq_A2" xml:space="preserve">
+    <value>The doctor has not confirmed your visit yet. Once confirmed it shows as Confirmed, and after the visit takes place it becomes Completed.</value>
+  </data>
+  <data name="Home_Faq_Q3" xml:space="preserve">
+    <value>How can I cancel a visit?</value>
+  </data>
+  <data name="Home_Faq_A3" xml:space="preserve">
+    <value>Open My Appointments and cancel any Pending or Confirmed visit. Need a different time? Cancel and book again — the new time is checked against the doctor's real availability.</value>
+  </data>
+  <data name="Home_Faq_Q4" xml:space="preserve">
+    <value>Can I book for a family member?</value>
+  </data>
+  <data name="Home_Faq_A4" xml:space="preserve">
+    <value>Every booking is tied to the account that made it, so each patient books from their own account — that keeps everyone's visit history separate and private.</value>
+  </data>
+  <data name="Home_Faq_Q5" xml:space="preserve">
+    <value>What should I bring to my visit?</value>
+  </data>
+  <data name="Home_Faq_A5" xml:space="preserve">
+    <value>Your ID, a list of the medicines you take, and any previous reports or scans — the checklist in the Health Tips section above covers it all.</value>
+  </data>
+  <data name="Home_Cta_Title" xml:space="preserve">
+    <value>Ready to see a doctor?</value>
+  </data>
+  <data name="Home_Cta_Text" xml:space="preserve">
+    <value>Real doctors, real weekly schedules, and a booking that takes less than a minute. Your first appointment is one click away.</value>
+  </data>
+  <data name="Doctor_Index_Count" xml:space="preserve">
+    <value>{0} doctor(s) in the directory.</value>
+  </data>
+  <data name="Doctor_Index_Add" xml:space="preserve">
+    <value>Add Doctor</value>
+  </data>
+  <data name="Doctor_Index_EmptyTitle" xml:space="preserve">
+    <value>No doctors found</value>
+  </data>
+  <data name="Doctor_Index_EmptyText" xml:space="preserve">
+    <value>Add the first doctor to get started.</value>
+  </data>
+  <data name="Doctor_Index_Consultation" xml:space="preserve">
+    <value>{0} min consultation</value>
+  </data>
+  <data name="Doctor_Index_Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="Doctor_Index_Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="Doctor_Index_Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="Doctor_Index_DeleteConfirm" xml:space="preserve">
+    <value>Delete this doctor? This cannot be undone.</value>
+  </data>
+  <data name="Doctor_Create_Heading" xml:space="preserve">
+    <value>Add New Doctor</value>
+  </data>
+  <data name="Doctor_Create_Sub" xml:space="preserve">
+    <value>Create a doctor profile — it will appear in the doctors directory once active.</value>
+  </data>
+  <data name="Doctor_Create_PhName" xml:space="preserve">
+    <value>e.g. Dr. Sara Ahmed</value>
+  </data>
+  <data name="Doctor_Create_PhEmail" xml:space="preserve">
+    <value>doctor@clinic.com</value>
+  </data>
+  <data name="Doctor_Create_PhPhone" xml:space="preserve">
+    <value>01xxxxxxxxx</value>
+  </data>
+  <data name="Doctor_Create_PhBio" xml:space="preserve">
+    <value>Short bio shown on the doctor's profile (optional)</value>
+  </data>
+  <data name="Doctor_Create_UploadHint" xml:space="preserve">
+    <value>Click the circle to upload a photo (JPG / PNG)</value>
+  </data>
+  <data name="Doctor_Create_UploadTitle" xml:space="preserve">
+    <value>Click to upload a photo</value>
+  </data>
+  <data name="Doctor_Create_PhotoAlt" xml:space="preserve">
+    <value>Doctor photo preview</value>
+  </data>
+  <data name="Doctor_Create_PreviewLabel" xml:space="preserve">
+    <value>Directory preview</value>
+  </data>
+  <data name="Doctor_Create_PreviewName" xml:space="preserve">
+    <value>Doctor name</value>
+  </data>
+  <data name="Doctor_Create_PreviewSpecialty" xml:space="preserve">
+    <value>Specialty</value>
+  </data>
+  <data name="Doctor_Create_Submit" xml:space="preserve">
+    <value>Create Doctor</value>
+  </data>
+  <data name="Doctor_Update_Title" xml:space="preserve">
+    <value>Edit Doctor</value>
+  </data>
+  <data name="Doctor_Update_Sub" xml:space="preserve">
+    <value>Editing the profile of {0} — changes apply to the directory right away.</value>
+  </data>
+  <data name="Doctor_Update_UploadHint" xml:space="preserve">
+    <value>Click the circle to replace the photo — leave it empty to keep the current one</value>
+  </data>
+  <data name="Doctor_Update_UploadTitle" xml:space="preserve">
+    <value>Click to upload a new photo</value>
+  </data>
+  <data name="Appt_Create_Title" xml:space="preserve">
+    <value>Book Appointment</value>
+  </data>
+  <data name="Appt_Create_PanelTitle" xml:space="preserve">
+    <value>Book an appointment</value>
+  </data>
+  <data name="Appt_Create_SelectDoctor" xml:space="preserve">
+    <value>Select a doctor</value>
+  </data>
+  <data name="Appt_Create_SelectDoctorSub" xml:space="preserve">
+    <value>His profile, schedule and free times will appear here</value>
+  </data>
+  <data name="Appt_Create_PickDoctorBio" xml:space="preserve">
+    <value>Pick a doctor above to read his bio.</value>
+  </data>
+  <data name="Appt_Create_DurationEmpty" xml:space="preserve">
+    <value>Consultation duration: —</value>
+  </data>
+  <data name="Appt_Create_DaysEmpty" xml:space="preserve">
+    <value>Working days: —</value>
+  </data>
+  <data name="Appt_Create_Duration" xml:space="preserve">
+    <value>Consultation duration: {0} min</value>
+  </data>
+  <data name="Appt_Create_Days" xml:space="preserve">
+    <value>Working days: {0}</value>
+  </data>
+  <data name="Appt_Create_NoBio" xml:space="preserve">
+    <value>No bio provided for this doctor yet.</value>
+  </data>
+  <data name="Appt_Create_NoDoctorYet" xml:space="preserve">
+    <value>No doctor selected yet.</value>
+  </data>
+  <data name="Appt_Create_NoSchedule" xml:space="preserve">
+    <value>This doctor has no weekly schedule yet.</value>
+  </data>
+  <data name="Appt_Create_LoadFail" xml:space="preserve">
+    <value>Could not load this doctor</value>
+  </data>
+  <data name="Appt_Create_SchedNote" xml:space="preserve">
+    <value>These rows are the doctor's AvailabilitySlot records. The booking panel generates the bookable times from the slot that matches the chosen date's day of week.</value>
+  </data>
+  <data name="Appt_Create_ColDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Appt_Create_ColHours" xml:space="preserve">
+    <value>Working hours</value>
+  </data>
+  <data name="Appt_Create_ColSlot" xml:space="preserve">
+    <value>Slot length</value>
+  </data>
+  <data name="Appt_Create_EveryMin" xml:space="preserve">
+    <value>every {0} min</value>
+  </data>
+  <data name="Appt_Create_ChooseDate" xml:space="preserve">
+    <value>Choose a date</value>
+  </data>
+  <data name="Appt_Create_AvailTimes" xml:space="preserve">
+    <value>Available times</value>
+  </data>
+  <data name="Appt_Create_TimesEmpty" xml:space="preserve">
+    <value>Select a doctor and a date to see the free times.</value>
+  </data>
+  <data name="Appt_Create_TimesLoading" xml:space="preserve">
+    <value>Loading available times...</value>
+  </data>
+  <data name="Appt_Create_NoTimes" xml:space="preserve">
+    <value>No free times on this day — try another date.</value>
+  </data>
+  <data name="Appt_Create_TimesFail" xml:space="preserve">
+    <value>Could not load the times — change the date or doctor to try again.</value>
+  </data>
+  <data name="Appt_Create_TimesHint" xml:space="preserve">
+    <value>Only free times are shown — booked or passed times never appear here.</value>
+  </data>
+  <data name="Appt_Create_PickTimeFirst" xml:space="preserve">
+    <value>Pick one of the free times first.</value>
+  </data>
+  <data name="Appt_Create_NotesLabel" xml:space="preserve">
+    <value>Reason for visit (optional)</value>
+  </data>
+  <data name="Appt_Create_NotesPh" xml:space="preserve">
+    <value>Briefly describe your symptoms or reason...</value>
+  </data>
+  <data name="Appt_Create_Confirm" xml:space="preserve">
+    <value>Confirm Booking</value>
+  </data>
+  <data name="Appt_Create_PendingNote" xml:space="preserve">
+    <value>Your appointment is saved as Pending until the doctor confirms it.</value>
+  </data>
+  <data name="Appt_Index_Title" xml:space="preserve">
+    <value>Appointments</value>
+  </data>
+  <data name="Appt_Index_Sub" xml:space="preserve">
+    <value>{0} appointment(s) in the system — every booking, newest first in the service order.</value>
+  </data>
+  <data name="Appt_Index_EmptyTitle" xml:space="preserve">
+    <value>No appointments yet</value>
+  </data>
+  <data name="Appt_Index_EmptyText" xml:space="preserve">
+    <value>Bookings patients make will appear here.</value>
+  </data>
+  <data name="Appt_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Appt_Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Appt_CancelConfirm" xml:space="preserve">
+    <value>Cancel this appointment?</value>
+  </data>
+  <data name="Appt_Schedule_Title" xml:space="preserve">
+    <value>Doctor Schedule</value>
+  </data>
+  <data name="Appt_Schedule_SubNamed" xml:space="preserve">
+    <value>Dr. {0} — {1} · {2} appointment(s) on this day, in time order.</value>
+  </data>
+  <data name="Appt_Schedule_Sub" xml:space="preserve">
+    <value>{0} appointment(s) on this day, in time order.</value>
+  </data>
+  <data name="Appt_Schedule_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Appt_Schedule_PrevDay" xml:space="preserve">
+    <value>Prev day</value>
+  </data>
+  <data name="Appt_Schedule_NextDay" xml:space="preserve">
+    <value>Next day</value>
+  </data>
+  <data name="Appt_Schedule_EmptyTitle" xml:space="preserve">
+    <value>No appointments on this day</value>
+  </data>
+  <data name="Appt_Schedule_EmptyText" xml:space="preserve">
+    <value>You have no appointments booked for {0} — try another day.</value>
+  </data>
+  <data name="Appt_Patient_Title" xml:space="preserve">
+    <value>Patient Appointments</value>
+  </data>
+  <data name="Appt_Patient_SubNamed" xml:space="preserve">
+    <value>{0} — {1} appointment(s) in total.</value>
+  </data>
+  <data name="Appt_Patient_Sub" xml:space="preserve">
+    <value>{0} appointment(s) in total.</value>
+  </data>
+  <data name="Appt_Patient_EmptyText" xml:space="preserve">
+    <value>This patient has not booked any appointment so far.</value>
+  </data>
+  <data name="Appt_Mine_Sub" xml:space="preserve">
+    <value>{0} appointment(s) — newest first.</value>
+  </data>
+  <data name="Appt_Mine_BookNew" xml:space="preserve">
+    <value>Book a new appointment</value>
+  </data>
+  <data name="Appt_Mine_EmptyTitle" xml:space="preserve">
+    <value>You have no appointments yet</value>
+  </data>
+  <data name="Appt_Mine_EmptyText" xml:space="preserve">
+    <value>Pick a doctor and book your first visit from {0}.</value>
+  </data>
+  <data name="Slot_Index_Title" xml:space="preserve">
+    <value>Availability Slots</value>
+  </data>
+  <data name="Slot_Index_Sub" xml:space="preserve">
+    <value>{0} slot(s) — the weekly windows patients can book into.</value>
+  </data>
+  <data name="Slot_Index_Add" xml:space="preserve">
+    <value>Add New Slot</value>
+  </data>
+  <data name="Slot_Index_EmptyTitle" xml:space="preserve">
+    <value>No slots yet</value>
+  </data>
+  <data name="Slot_Index_EmptyText" xml:space="preserve">
+    <value>Add the first availability slot to get started.</value>
+  </data>
+  <data name="Slot_Index_DeleteConfirm" xml:space="preserve">
+    <value>Are you sure you want to delete this slot?</value>
+  </data>
+  <data name="Slot_Create_Title" xml:space="preserve">
+    <value>Add Availability Slot</value>
+  </data>
+  <data name="Slot_Create_Sub" xml:space="preserve">
+    <value>One slot = one continuous shift for a doctor on a weekday — it repeats every week.</value>
+  </data>
+  <data name="Slot_Create_SelectDay" xml:space="preserve">
+    <value>-- Select day --</value>
+  </data>
+  <data name="Slot_Create_TimeError" xml:space="preserve">
+    <value>End time must be after start time.</value>
+  </data>
+  <data name="Slot_Create_Example" xml:space="preserve">
+    <value>Example: Sunday, 09:00 → 13:00 means the doctor is bookable every Sunday morning.</value>
+  </data>
+  <data name="Slot_Details_Title" xml:space="preserve">
+    <value>Slot Details</value>
+  </data>
+  <data name="Slot_Details_Sub" xml:space="preserve">
+    <value>A weekly availability window — it repeats every week on the same day.</value>
+  </data>
+  <data name="Slot_Details_DoctorSub" xml:space="preserve">
+    <value>Doctor's weekly availability</value>
+  </data>
+  <data name="Slot_Details_Repeats" xml:space="preserve">
+    <value>Repeats</value>
+  </data>
+  <data name="Slot_Details_Every" xml:space="preserve">
+    <value>Every {0}</value>
+  </data>
+  <data name="Slot_Details_Hours" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="Slot_Details_HoursMin" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Slot_Edit_Title" xml:space="preserve">
+    <value>Edit Availability Slot</value>
+  </data>
+  <data name="Slot_Edit_Sub" xml:space="preserve">
+    <value>Update the doctor, day, times or status of this weekly slot.</value>
+  </data>
+  <data name="Slot_Edit_SelectDoctor" xml:space="preserve">
+    <value>-- Select Doctor --</value>
+  </data>
+  <data name="Slot_Edit_SelectDay" xml:space="preserve">
+    <value>-- Select Day --</value>
+  </data>
+  <data name="Slot_Edit_PauseHint" xml:space="preserve">
+    <value>Turn it off to pause this slot (holidays, leave) without deleting it.</value>
+  </data>
+  <data name="Spec_Index_Sub" xml:space="preserve">
+    <value>{0} specialty(ies) — these feed the doctor form and the home page.</value>
+  </data>
+  <data name="Spec_Index_Add" xml:space="preserve">
+    <value>Create New Specialty</value>
+  </data>
+  <data name="Spec_Index_EmptyTitle" xml:space="preserve">
+    <value>No specialties yet</value>
+  </data>
+  <data name="Spec_Index_EmptyText" xml:space="preserve">
+    <value>Create the first specialty to get started.</value>
+  </data>
+  <data name="Spec_Index_DeleteConfirm" xml:space="preserve">
+    <value>Are you sure you want to delete this specialty?</value>
+  </data>
+  <data name="Spec_Create_Title" xml:space="preserve">
+    <value>Create Specialty</value>
+  </data>
+  <data name="Spec_Create_Sub" xml:space="preserve">
+    <value>Add a medical specialty — it becomes available in the doctor form right away.</value>
+  </data>
+  <data name="Spec_Create_PhName" xml:space="preserve">
+    <value>e.g. Cardiology</value>
+  </data>
+  <data name="Spec_Create_PhDesc" xml:space="preserve">
+    <value>What this specialty covers — shown on the home page and the doctors directory (optional)</value>
+  </data>
+  <data name="Spec_Create_DescHint" xml:space="preserve">
+    <value>Keep it short: one or two sentences is enough.</value>
+  </data>
+  <data name="Spec_Details_Title" xml:space="preserve">
+    <value>Specialty Details</value>
+  </data>
+  <data name="Spec_Details_Sub" xml:space="preserve">
+    <value>Everything about this specialty in one place.</value>
+  </data>
+  <data name="Spec_Details_SubId" xml:space="preserve">
+    <value>Medical specialty · #{0}</value>
+  </data>
+  <data name="Spec_Details_NoDesc" xml:space="preserve">
+    <value>No description provided for this specialty yet.</value>
+  </data>
+  <data name="Spec_Edit_Title" xml:space="preserve">
+    <value>Edit Specialty</value>
+  </data>
+  <data name="Spec_Edit_Sub" xml:space="preserve">
+    <value>Editing {0} — changes appear across the site right away.</value>
+  </data>
+  <data name="Admin_Users_Sub" xml:space="preserve">
+    <value>Every registered account in the system — patients, doctors and admins.</value>
+  </data>
+  <data name="Admin_Users_Add" xml:space="preserve">
+    <value>Add User</value>
+  </data>
+  <data name="Admin_Users_SearchPh" xml:space="preserve">
+    <value>Search by name, email or phone...</value>
+  </data>
+  <data name="Admin_Users_FilterLabel" xml:space="preserve">
+    <value>Filter by status</value>
+  </data>
+  <data name="Admin_Users_FilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Admin_Users_EmptyTitle" xml:space="preserve">
+    <value>No users yet</value>
+  </data>
+  <data name="Admin_Users_EmptyText" xml:space="preserve">
+    <value>There are no registered users to show. Create the first account to get started.</value>
+  </data>
+  <data name="Admin_Users_ColUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Admin_Users_IdLabel" xml:space="preserve">
+    <value>ID: {0}</value>
+  </data>
+  <data name="Admin_Users_DeactivateTitle" xml:space="preserve">
+    <value>Deactivate user</value>
+  </data>
+  <data name="Admin_Users_ActivateTitle" xml:space="preserve">
+    <value>Activate user</value>
+  </data>
+  <data name="Admin_Users_EditTitle" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="Admin_Users_MakeAdminTitle" xml:space="preserve">
+    <value>Make this user an admin</value>
+  </data>
+  <data name="Admin_Users_MakeDoctorTitle" xml:space="preserve">
+    <value>Make this user a doctor</value>
+  </data>
+  <data name="Admin_Users_DeleteTitle" xml:space="preserve">
+    <value>Delete user</value>
+  </data>
+  <data name="Admin_Users_MakeAdminConfirm" xml:space="preserve">
+    <value>Make {0} an admin?</value>
+  </data>
+  <data name="Admin_Users_MakeDoctorConfirm" xml:space="preserve">
+    <value>Make {0} a doctor?</value>
+  </data>
+  <data name="Admin_Users_DeleteConfirm" xml:space="preserve">
+    <value>Delete {0}? This cannot be undone.</value>
+  </data>
+  <data name="Admin_Users_NoResultsTitle" xml:space="preserve">
+    <value>No users match your search</value>
+  </data>
+  <data name="Admin_Users_NoResultsText" xml:space="preserve">
+    <value>Try a different name, email or phone number — or clear the status filter.</value>
+  </data>
+  <data name="Ctrl_Doctor_NoDoctors" xml:space="preserve">
+    <value>No doctors found.</value>
+  </data>
+  <data name="Ctrl_Doctor_CreateError" xml:space="preserve">
+    <value>An error occurred while creating the doctor: {0}</value>
+  </data>
+  <data name="Ctrl_Doctor_DeleteFailed" xml:space="preserve">
+    <value>Failed to delete doctor.</value>
+  </data>
+  <data name="Ctrl_Doctor_ToggleFailed" xml:space="preserve">
+    <value>Failed to toggle active status.</value>
+  </data>
+  <data name="Ctrl_Doctor_UpdateFailed" xml:space="preserve">
+    <value>Failed to update doctor.</value>
+  </data>
+  <data name="Ctrl_Appt_DoctorNotFound" xml:space="preserve">
+    <value>Doctor profile not found.</value>
+  </data>
+  <data name="Home_HeroTitle_Line1" xml:space="preserve">
+    <value>Your health,</value>
+  </data>
+  <data name="Home_HeroTitle_Line2" xml:space="preserve">
+    <value>one appointment</value>
+  </data>
+  <data name="Home_HeroTitle_Teal" xml:space="preserve">
+    <value>away.</value>
+  </data>
+  <data name="Home_HeroLead_Part1" xml:space="preserve">
+    <value>ClinicCare connects patients with specialist doctors. Pick a specialty, check the doctor's real weekly schedule, and book a time slot — your visit starts as</value>
+  </data>
+  <data name="Home_HeroLead_Part2" xml:space="preserve">
+    <value>and the doctor confirms it.</value>
+  </data>
+  <data name="Home_Step1_Title" xml:space="preserve">
+    <value>Create your account</value>
+  </data>
+  <data name="Home_Step_DB_Writes" xml:space="preserve">
+    <value>Writes →</value>
+  </data>
+  <data name="Home_Step_DB_Reads" xml:space="preserve">
+    <value>Reads →</value>
+  </data>
+  <data name="Home_Step3_Text_Part1" xml:space="preserve">
+    <value>Your booking is saved as</value>
+  </data>
+  <data name="Home_Step3_Text_Part2" xml:space="preserve">
+    <value>. The doctor confirms it, and on the day it becomes</value>
+  </data>
+  <data name="Home_Step3_Text_Part3" xml:space="preserve">
+    <value>— or either side can cancel.</value>
+  </data>
+  <data name="Home_Faq_A1_Part1" xml:space="preserve">
+    <value>Create your account, pick a doctor, then choose a date and one of the free times from the doctor's weekly schedule. Your visit is saved right away as</value>
+  </data>
+  <data name="Home_Faq_A2_Part1" xml:space="preserve">
+    <value>The doctor has not confirmed your visit yet. Once confirmed it shows as</value>
+  </data>
+  <data name="Home_Faq_A2_Part2" xml:space="preserve">
+    <value>, and after the visit takes place it becomes</value>
+  </data>
+  <data name="Home_Faq_A3_Part1" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Home_Faq_A3_Part2" xml:space="preserve">
+    <value>and cancel any Pending or Confirmed visit. Need a different time? Cancel and book again — the new time is checked against the doctor's real availability.</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Appt_Create_PendingNote_Part1" xml:space="preserve">
+    <value>Your appointment is saved as </value>
+  </data>
+  <data name="Appt_Create_PendingNote_Part2" xml:space="preserve">
+    <value> until the doctor confirms it.</value>
+  </data>
+  <data name="Appt_Patient_EmptyTitle" xml:space="preserve">
+    <value>No appointments yet</value>
+  </data>
+</root>

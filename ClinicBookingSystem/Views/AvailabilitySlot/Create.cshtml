@@ -1,7 +1,9 @@
 ﻿@model CreateAvailabilitySlotVM
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResourse> L
 
 @{
-    ViewData["Title"] = "Add Availability Slot";
+    ViewData["Title"] = L["Slot_Create_Title"];
     var isDoctorOnly = User.IsInRole("Doctor") && !User.IsInRole("Admin");
     var currentDoctorName = ViewBag.CurrentDoctorName as string ?? User.Identity?.Name ?? "";
 }
@@ -132,11 +134,11 @@
 
 <div class="page-head">
     <div>
-        <h2><i class="bi bi-calendar-week"></i> Add Availability Slot</h2>
-        <p>One slot = one continuous shift for a doctor on a weekday — it repeats every week.</p>
+        <h2><i class="bi bi-calendar-week"></i> @L["Slot_Create_Title"]</h2>
+        <p>@L["Slot_Create_Sub"]</p>
     </div>
     <a class="btn btn-back" asp-action="Index">
-        <i class="bi bi-arrow-left"></i> Back to List
+        <i class="bi bi-arrow-left"></i> @L["Common_BackToList"]
     </a>
 </div>
 
@@ -148,7 +150,7 @@
             {
                 <input type="hidden" asp-for="DoctorId" />
                 <div class="mb-3">
-                    <label class="form-label">Doctor</label>
+                    <label class="form-label">@L["Common_Doctor"]</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-person"></i></span>
                         <input type="text" class="form-control" value="@(ViewBag.CurrentDoctorName ?? User.Identity?.Name)" readonly />
@@ -158,11 +160,11 @@
             else
             {
                 <div class="mb-3">
-                    <label class="form-label" for="DoctorId">Doctor</label>
+                    <label class="form-label" for="DoctorId">@L["Common_Doctor"]</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-person"></i></span>
                         <select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="form-select">
-                            <option value="">-- Select doctor --</option>
+                            <option value="">@L["Common_SelectDoctor"]</option>
                         </select>
                     </div>
                     <span asp-validation-for="DoctorId"></span>
@@ -170,11 +172,11 @@
             }
 
             <div class="mb-3">
-                <label asp-for="DayOfWeek" class="form-label"></label>
+                <label class="form-label" for="DayOfWeek">@L["Common_DayOfWeek"]</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
                     <select asp-for="DayOfWeek" asp-items="Html.GetEnumSelectList<System.DayOfWeek>()" class="form-select">
-                        <option value="">-- Select day --</option>
+                        <option value="">@L["Slot_Create_SelectDay"]</option>
                     </select>
                 </div>
                 <span asp-validation-for="DayOfWeek"></span>
@@ -182,7 +184,7 @@
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label asp-for="StartTime" class="form-label"></label>
+                    <label class="form-label" for="StartTime">@L["Common_StartTime"]</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-clock"></i></span>
                         <input asp-for="StartTime" type="time" class="form-control" />
@@ -190,7 +192,7 @@
                     <span asp-validation-for="StartTime"></span>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="EndTime" class="form-label"></label>
+                    <label class="form-label" for="EndTime">@L["Common_EndTime"]</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-clock-fill"></i></span>
                         <input asp-for="EndTime" type="time" class="form-control" />
@@ -198,14 +200,14 @@
                     <span asp-validation-for="EndTime"></span>
                 </div>
             </div>
-            <div class="time-error" id="timeError"><i class="bi bi-exclamation-circle"></i> End time must be after start time.</div>
-            <div class="form-hint">Example: Sunday, 09:00 → 13:00 means the doctor is bookable every Sunday morning.</div>
+            <div class="time-error" id="timeError"><i class="bi bi-exclamation-circle"></i> @L["Slot_Create_TimeError"]</div>
+            <div class="form-hint">@L["Slot_Create_Example"]</div>
 
             <hr class="my-4" />
             <div class="d-flex gap-2 justify-content-end">
-                <a class="btn btn-cancel" asp-action="Index">Cancel</a>
+                <a class="btn btn-cancel" asp-action="Index">@L["Common_Cancel"]</a>
                 <button type="submit" class="btn btn-create">
-                    <i class="bi bi-plus-lg"></i> Add Slot
+                    <i class="bi bi-plus-lg"></i> @L["Nav_AddSlot"]
                 </button>
             </div>
         </form>

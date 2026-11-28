@@ -1,7 +1,8 @@
-﻿
-@model List<GetAppointmentVM>
+﻿@model List<GetAppointmentVM>
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResourse> L
 @{
-    ViewData["Title"] = "Patient Appointments";
+    ViewData["Title"] = L["Appt_Patient_Title"];
     var patientName = "";
     foreach (var a in Model)
     {
@@ -215,14 +216,14 @@
 
 <div class="page-head">
     <div>
-        <h2><i class="bi bi-person-lines-fill"></i> Patient Appointments</h2>
+        <h2><i class="bi bi-person-lines-fill"></i> @L["Appt_Patient_Title"]</h2>
         @if (!string.IsNullOrWhiteSpace(patientName))
         {
-            <p>@patientName — @Model.Count appointment(s) in total.</p>
+            <p>@L["Appt_Patient_SubNamed", patientName, Model.Count]</p>
         }
         else
         {
-            <p>@Model.Count appointment(s) in total.</p>
+            <p>@L["Appt_Patient_Sub", Model.Count]</p>
         }
     </div>
 </div>
@@ -236,8 +237,8 @@
 {
     <div class="empty-box">
         <i class="bi bi-calendar-x"></i>
-        <div class="fw-semibold" style="color: var(--navy);">No appointments yet</div>
-        <div>This patient has not booked any appointment so far.</div>
+        <div class="fw-semibold" style="color: var(--navy);">@L["Appt_Patient_EmptyTitle"]</div>
+        <div>@L["Appt_Patient_EmptyText"]</div>
     </div>
 }
 else
@@ -246,14 +247,14 @@ else
         <table class="table appt-table">
             <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Doctor</th>
-                    <th>Status</th>
-                    <th>Notes</th>
+                    <th>@L["Common_Date"]</th>
+                    <th>@L["Common_Time"]</th>
+                    <th>@L["Common_Doctor"]</th>
+                    <th>@L["Common_Status"]</th>
+                    <th>@L["Common_Notes"]</th>
                     @if (User.IsInRole("Admin"))
                     {
-                        <th class="text-end">Actions</th>
+                        <th class="text-end">@L["Common_Actions"]</th>
                     }
                 </tr>
             </thead>
@@ -274,7 +275,7 @@ else
                             <span class="person-name"><i class="bi bi-heart-pulse-fill"></i> @item.DoctorName</span>
                             <div class="sub-line">@item.SpecialtyName</div>
                         </td>
-                        <td><span class="status-badge @badge"><i class="bi @badgeIcon"></i> @item.Status</span></td>
+                        <td><span class="status-badge @badge"><i class="bi @badgeIcon"></i> @L["Status_" + item.Status]</span></td>
                         <td class="notes-cell" title="@item.Notes">@(string.IsNullOrWhiteSpace(notes) ? "—" : notes)</td>
                         @if (User.IsInRole("Admin"))
                         {
@@ -283,13 +284,13 @@ else
                                 {
                                     <form asp-action="Confirm" asp-route-id="@item.Id" method="post" class="act-form">
                                         <button type="submit" class="btn btn-act btn-confirm">
-                                            <i class="bi bi-check-lg"></i> Confirm
+                                            <i class="bi bi-check-lg"></i> @L["Appt_Confirm"]
                                         </button>
                                     </form>
                                     <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="act-form"
-                                          onsubmit="return confirm('Cancel this appointment?');">
+                                          onsubmit="return confirm('@L["Appt_CancelConfirm"]');">
                                         <button type="submit" class="btn btn-act btn-cancel-appt">
-                                            <i class="bi bi-x-lg"></i> Cancel
+                                            <i class="bi bi-x-lg"></i> @L["Common_Cancel"]
                                         </button>
                                     </form>
                                 }
@@ -297,13 +298,13 @@ else
                                 {
                                     <form asp-action="Complete" asp-route-id="@item.Id" method="post" class="act-form">
                                         <button type="submit" class="btn btn-act btn-complete">
-                                            <i class="bi bi-clipboard2-check"></i> Complete
+                                            <i class="bi bi-clipboard2-check"></i> @L["Appt_Complete"]
                                         </button>
                                     </form>
                                     <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="act-form"
-                                          onsubmit="return confirm('Cancel this appointment?');">
+                                          onsubmit="return confirm('@L["Appt_CancelConfirm"]');">
                                         <button type="submit" class="btn btn-act btn-cancel-appt">
-                                            <i class="bi bi-x-lg"></i> Cancel
+                                            <i class="bi bi-x-lg"></i> @L["Common_Cancel"]
                                         </button>
                                     </form>
                                 }

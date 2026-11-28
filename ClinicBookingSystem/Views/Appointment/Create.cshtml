@@ -1,6 +1,8 @@
 ﻿@model CreateAppointmentVM
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResourse> L
 @{
-    ViewData["Title"] = "Book Appointment";
+    ViewData["Title"] = L["Appt_Create_Title"];
 }
 
 <style>
@@ -254,7 +256,7 @@
 
 <div class="page-head">
     <a class="btn btn-back" asp-action="Index">
-        <i class="bi bi-arrow-left"></i> Back to Appointments
+        <i class="bi bi-arrow-left"></i> @L["Common_BackToAppointments"]
     </a>
 </div>
 
@@ -265,11 +267,11 @@
         @* ============ Left: doctor profile ============ *@
         <div class="col-lg-8">
             <div class="panel-card">
-                <label class="form-label" for="DoctorId">Doctor</label>
+                <label class="form-label" for="DoctorId">@L["Common_Doctor"]</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-person"></i></span>
                     <select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="form-select">
-                        <option value="">-- Select doctor --</option>
+                        <option value="">@L["Common_SelectDoctor"]</option>
                     </select>
                 </div>
                 <span asp-validation-for="DoctorId"></span>
@@ -279,27 +281,26 @@
                 <div class="doc-head">
                     <div class="doc-avatar" id="docInitials">?</div>
                     <div>
-                        <h3 class="doc-name" id="docName">Select a doctor</h3>
-                        <div class="doc-specialty" id="docSpecialty">His profile, schedule and free times will appear here</div>
+                        <h3 class="doc-name" id="docName">@L["Appt_Create_SelectDoctor"]</h3>
+                        <div class="doc-specialty" id="docSpecialty">@L["Appt_Create_SelectDoctorSub"]</div>
                         <div class="doc-meta">
-                            <span><i class="bi bi-clock-history"></i><span id="docDuration">Consultation duration: —</span></span>
-                            <span><i class="bi bi-calendar-week"></i><span id="docDays">Working days: —</span></span>
+                            <span><i class="bi bi-clock-history"></i><span id="docDuration">@L["Appt_Create_DurationEmpty"]</span></span>
+                            <span><i class="bi bi-calendar-week"></i><span id="docDays">@L["Appt_Create_DaysEmpty"]</span></span>
                         </div>
                     </div>
                 </div>
-                <p class="doc-bio" id="docBio">Pick a doctor above to read his bio.</p>
+                <p class="doc-bio" id="docBio">@L["Appt_Create_PickDoctorBio"]</p>
 
                 <table class="sched-table">
                     <thead>
-                        <tr><th>Day</th><th>Working hours</th><th>Slot length</th></tr>
+                        <tr><th>@L["Appt_Create_ColDay"]</th><th>@L["Appt_Create_ColHours"]</th><th>@L["Appt_Create_ColSlot"]</th></tr>
                     </thead>
                     <tbody id="scheduleBody">
-                        <tr><td colspan="3" style="color: var(--muted);">No doctor selected yet.</td></tr>
+                        <tr><td colspan="3" style="color: var(--muted);">@L["Appt_Create_NoDoctorYet"]</td></tr>
                     </tbody>
                 </table>
                 <div class="sched-note">
-                    These rows are the doctor's AvailabilitySlot records. The booking panel
-                    generates the bookable times from the slot that matches the chosen date's day of week.
+                    @L["Appt_Create_SchedNote"]
                 </div>
             </div>
         </div>
@@ -307,10 +308,10 @@
         @* ============ Right: booking panel ============ *@
         <div class="col-lg-4">
             <div class="panel-card booking-panel">
-                <div class="panel-title"><i class="bi bi-calendar-plus"></i> Book an appointment</div>
+                <div class="panel-title"><i class="bi bi-calendar-plus"></i> @L["Appt_Create_PanelTitle"]</div>
 
                 <div class="mb-3">
-                    <label class="form-label" for="AppointmentDate">Choose a date <span class="text-danger">*</span></label>
+                    <label class="form-label" for="AppointmentDate">@L["Appt_Create_ChooseDate"] <span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
                         <input asp-for="AppointmentDate" type="date" class="form-control" />
@@ -319,27 +320,27 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Available times</label>
+                    <label class="form-label">@L["Appt_Create_AvailTimes"]</label>
                     <div id="timesBox">
-                        <div class="times-empty">Select a doctor and a date to see the free times.</div>
+                        <div class="times-empty">@L["Appt_Create_TimesEmpty"]</div>
                     </div>
                     <input type="hidden" asp-for="StartTime"
                            data-selected="@(Model.StartTime != TimeSpan.Zero ? Model.StartTime.ToString(@"hh\:mm") : "")" />
                     <span asp-validation-for="StartTime"></span>
-                    <div class="form-hint" id="timeHint">Only free times are shown — booked or passed times never appear here.</div>
+                    <div class="form-hint" id="timeHint">@L["Appt_Create_TimesHint"]</div>
                 </div>
 
                 <div class="mb-1">
-                    <label class="form-label" for="Notes">Reason for visit (optional)</label>
+                    <label class="form-label" for="Notes">@L["Appt_Create_NotesLabel"]</label>
                     <textarea asp-for="Notes" class="form-control" rows="3" maxlength="500"
-                              placeholder="Briefly describe your symptoms or reason..."></textarea>
+                              placeholder="@L["Appt_Create_NotesPh"]"></textarea>
                     <span asp-validation-for="Notes"></span>
                 </div>
 
                 <button type="submit" class="btn btn-book">
-                    <i class="bi bi-calendar-check"></i> Confirm Booking
+                    <i class="bi bi-calendar-check"></i> @L["Appt_Create_Confirm"]
                 </button>
-                <div class="pending-note">Your appointment is saved as <strong>Pending</strong> until the doctor confirms it.</div>
+                <div class="pending-note">@L["Appt_Create_PendingNote_Part1"]<strong>@L["Status_Pending"]</strong>@L["Appt_Create_PendingNote_Part2"]</div>
             </div>
         </div>
     </div>
@@ -348,6 +349,26 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
+        // Localized strings for the script below (JSON-escaped so quotes/apostrophes can't break the JS).
+        var txtSelectDoctor = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_SelectDoctor"].Value));
+        var txtSelectDoctorSub = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_SelectDoctorSub"].Value));
+        var txtDurationEmpty = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_DurationEmpty"].Value));
+        var txtDaysEmpty = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_DaysEmpty"].Value));
+        var txtPickDoctorBio = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_PickDoctorBio"].Value));
+        var txtNoDoctorYet = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_NoDoctorYet"].Value));
+        var txtGeneral = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Home_Spec_General"].Value));
+        var txtDuration = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_Duration"].Value));
+        var txtNoBio = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_NoBio"].Value));
+        var txtDays = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_Days"].Value));
+        var txtNoSchedule = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_NoSchedule"].Value));
+        var txtLoadFail = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_LoadFail"].Value));
+        var txtTimesEmpty = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_TimesEmpty"].Value));
+        var txtTimesLoading = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_TimesLoading"].Value));
+        var txtNoTimes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_NoTimes"].Value));
+        var txtTimesFail = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_TimesFail"].Value));
+        var txtPickTimeFirst = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_PickTimeFirst"].Value));
+        var txtEveryMin = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Appt_Create_EveryMin"].Value));
+
         var doctorSelect = document.getElementById('DoctorId');
         var dateInput = document.getElementById('AppointmentDate');
         var timeInput = document.getElementById('StartTime');
@@ -382,13 +403,13 @@
             var doctorId = doctorSelect.value;
             if (!doctorId) {
                 document.getElementById('docInitials').textContent = '?';
-                document.getElementById('docName').textContent = 'Select a doctor';
-                document.getElementById('docSpecialty').textContent = 'His profile, schedule and free times will appear here';
-                document.getElementById('docDuration').textContent = 'Consultation duration: —';
-                document.getElementById('docDays').textContent = 'Working days: —';
-                document.getElementById('docBio').textContent = 'Pick a doctor above to read his bio.';
+                document.getElementById('docName').textContent = txtSelectDoctor;
+                document.getElementById('docSpecialty').textContent = txtSelectDoctorSub;
+                document.getElementById('docDuration').textContent = txtDurationEmpty;
+                document.getElementById('docDays').textContent = txtDaysEmpty;
+                document.getElementById('docBio').textContent = txtPickDoctorBio;
                 document.getElementById('scheduleBody').innerHTML =
-                    '<tr><td colspan="3" style="color: var(--muted);">No doctor selected yet.</td></tr>';
+                    '<tr><td colspan="3" style="color: var(--muted);">' + txtNoDoctorYet + '</td></tr>';
                 currentDuration = 0;
                 loadTimes();
                 return;
@@ -399,28 +420,28 @@
                 .then(function (info) {
                     document.getElementById('docInitials').textContent = initialsOf(info.doctorName);
                     document.getElementById('docName').textContent = info.doctorName;
-                    document.getElementById('docSpecialty').textContent = info.specialtyName || 'General';
-                    document.getElementById('docDuration').textContent = 'Consultation duration: ' + info.consultationDurationMinutes + ' min';
-                    document.getElementById('docBio').textContent = info.bio ? info.bio : 'No bio provided for this doctor yet.';
+                    document.getElementById('docSpecialty').textContent = info.specialtyName || txtGeneral;
+                    document.getElementById('docDuration').textContent = txtDuration.replace('{0}', info.consultationDurationMinutes);
+                    document.getElementById('docBio').textContent = info.bio ? info.bio : txtNoBio;
                     currentDuration = info.consultationDurationMinutes;
                     var schedule = info.schedule || [];
 
                     var days = [];
                     schedule.forEach(function (row) { if (days.indexOf(row.day) === -1) days.push(row.day); });
-                    document.getElementById('docDays').textContent = 'Working days: ' + (days.length ? days.join(', ') : '—');
+                    document.getElementById('docDays').textContent = txtDays.replace('{0}', days.length ? days.join(', ') : '—');
 
                     document.getElementById('scheduleBody').innerHTML = schedule.length
                         ? schedule.map(function (row) {
                             return '<tr><td class="sched-day">' + row.day + '</td><td>' +
-                                to12h(row.startTime) + ' – ' + to12h(row.endTime) + '</td><td>every ' +
-                                currentDuration + ' min</td></tr>';
+                                to12h(row.startTime) + ' – ' + to12h(row.endTime) + '</td><td>' +
+                                txtEveryMin.replace('{0}', currentDuration) + '</td></tr>';
                         }).join('')
-                        : '<tr><td colspan="3" style="color: var(--muted);">This doctor has no weekly schedule yet.</td></tr>';
+                        : '<tr><td colspan="3" style="color: var(--muted);">' + txtNoSchedule + '</td></tr>';
 
                     loadTimes();
                 })
                 .catch(function () {
-                    document.getElementById('docName').textContent = 'Could not load this doctor';
+                    document.getElementById('docName').textContent = txtLoadFail;
                     loadTimes();
                 });
         }
@@ -434,16 +455,16 @@
             var doctorId = doctorSelect.value;
             var date = dateInput.value;
             if (!doctorId || !date) {
-                timesBox.innerHTML = '<div class="times-empty">Select a doctor and a date to see the free times.</div>';
+                timesBox.innerHTML = '<div class="times-empty">' + txtTimesEmpty + '</div>';
                 return;
             }
 
-            timesBox.innerHTML = '<div class="times-empty">Loading available times...</div>';
+            timesBox.innerHTML = '<div class="times-empty">' + txtTimesLoading + '</div>';
             fetch(timesUrl + '?doctorId=' + encodeURIComponent(doctorId) + '&date=' + encodeURIComponent(date))
                 .then(function (response) { return response.json(); })
                 .then(function (times) {
                     if (!times.length) {
-                        timesBox.innerHTML = '<div class="times-empty">No free times on this day — try another date.</div>';
+                        timesBox.innerHTML = '<div class="times-empty">' + txtNoTimes + '</div>';
                         return;
                     }
                     var grid = document.createElement('div');
@@ -468,7 +489,7 @@
                     }
                 })
                 .catch(function () {
-                    timesBox.innerHTML = '<div class="times-empty">Could not load the times — change the date or doctor to try again.</div>';
+                    timesBox.innerHTML = '<div class="times-empty">' + txtTimesFail + '</div>';
                 });
         }
 
@@ -484,7 +505,7 @@
         document.getElementById('bookingForm').addEventListener('submit', function (e) {
             if (doctorSelect.value && dateInput.value && !timeInput.value) {
                 e.preventDefault();
-                timeHint.textContent = 'Pick one of the free times first.';
+                timeHint.textContent = txtPickTimeFirst;
                 timeHint.classList.add('error');
                 timesBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }

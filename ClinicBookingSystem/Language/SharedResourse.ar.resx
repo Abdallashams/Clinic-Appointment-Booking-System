@@ -1,0 +1,1077 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_BrandTag" xml:space="preserve">
+    <value>نظام حجز المواعيد</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Nav_FindDoctor" xml:space="preserve">
+    <value>ابحث عن طبيب</value>
+  </data>
+  <data name="Nav_MySchedule" xml:space="preserve">
+    <value>جدولي</value>
+  </data>
+  <data name="Nav_AddSlot" xml:space="preserve">
+    <value>إضافة موعد متاح</value>
+  </data>
+  <data name="Nav_MyAppointments" xml:space="preserve">
+    <value>مواعيدي</value>
+  </data>
+  <data name="Nav_Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Nav_Doctors" xml:space="preserve">
+    <value>الأطباء</value>
+  </data>
+  <data name="Nav_AllAppointments" xml:space="preserve">
+    <value>كل المواعيد</value>
+  </data>
+  <data name="Nav_AddDoctorSlot" xml:space="preserve">
+    <value>إضافة موعد لطبيب</value>
+  </data>
+  <data name="Nav_Hello" xml:space="preserve">
+    <value>مرحبًا، {0}!</value>
+  </data>
+  <data name="Nav_Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Nav_CreateAccount" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Nav_ToggleNav" xml:space="preserve">
+    <value>تبديل القائمة</value>
+  </data>
+  <data name="Footer_About" xml:space="preserve">
+    <value>نظام حجز مواعيد العيادة — احجز زياراتك وتابع مع أطبائك.</value>
+  </data>
+  <data name="Footer_Explore" xml:space="preserve">
+    <value>استكشف</value>
+  </data>
+  <data name="Footer_Account" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="Footer_BuiltOn" xml:space="preserve">
+    <value>مبني باستخدام</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© 2026 ClinicCare — نظام حجز مواعيد العيادة</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Common_SaveChanges" xml:space="preserve">
+    <value>حفظ التعديلات</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Common_Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Common_Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Common_Doctor" xml:space="preserve">
+    <value>الطبيب</value>
+  </data>
+  <data name="Common_Patient" xml:space="preserve">
+    <value>المريض</value>
+  </data>
+  <data name="Common_Admin" xml:space="preserve">
+    <value>المسؤول</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Common_Notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="Common_Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Common_Time" xml:space="preserve">
+    <value>الوقت</value>
+  </data>
+  <data name="Common_DoctorName" xml:space="preserve">
+    <value>اسم الطبيب</value>
+  </data>
+  <data name="Common_DayOfWeek" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Common_StartTime" xml:space="preserve">
+    <value>وقت البدء</value>
+  </data>
+  <data name="Common_EndTime" xml:space="preserve">
+    <value>وقت الانتهاء</value>
+  </data>
+  <data name="Common_BackToList" xml:space="preserve">
+    <value>العودة إلى القائمة</value>
+  </data>
+  <data name="Common_BackToDoctors" xml:space="preserve">
+    <value>العودة إلى الأطباء</value>
+  </data>
+  <data name="Common_BackToAppointments" xml:space="preserve">
+    <value>العودة إلى المواعيد</value>
+  </data>
+  <data name="Common_SelectSpecialty" xml:space="preserve">
+    <value>-- اختر التخصص --</value>
+  </data>
+  <data name="Common_SelectDoctor" xml:space="preserve">
+    <value>-- اختر الطبيب --</value>
+  </data>
+  <data name="Common_Min" xml:space="preserve">
+    <value>دقيقة</value>
+  </data>
+  <data name="Field_EmailAddress" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Field_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Field_Username" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Field_PhoneNumber" xml:space="preserve">
+    <value>رقم الهاتف</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Field_AppointmentDate" xml:space="preserve">
+    <value>تاريخ الموعد</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Field_Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Field_Phone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  <data name="Auth_Eyebrow" xml:space="preserve">
+    <value>رعاية صحية موثوقة ببساطة</value>
+  </data>
+  <data name="Auth_Login_HeroTitle" xml:space="preserve">
+    <value>أهلًا بعودتك، رعايتك مستمرة.</value>
+  </data>
+  <data name="Auth_Login_HeroLead" xml:space="preserve">
+    <value>سجّل دخولك لعرض مواعيدك القادمة، وحجز زيارات جديدة، ومتابعة أطبائك — كل ذلك في مكان واحد.</value>
+  </data>
+  <data name="Auth_Login_Feat1" xml:space="preserve">
+    <value>مواعيدك في لمحة واحدة</value>
+  </data>
+  <data name="Auth_Login_Feat2" xml:space="preserve">
+    <value>توفر الأطباء المباشر والتذكيرات</value>
+  </data>
+  <data name="Auth_Login_Feat3" xml:space="preserve">
+    <value>زياراتك وسجلك دائمًا في متناول يدك</value>
+  </data>
+  <data name="Auth_Login_Sub" xml:space="preserve">
+    <value>أدخل بريدك Gmail وكلمة المرور للمتابعة.</value>
+  </data>
+  <data name="Auth_Login_GmailNote" xml:space="preserve">
+    <value>يتطلب هذا النظام بريد Gmail.</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>نسيت كلمة المرور؟</value>
+  </data>
+  <data name="Auth_NoAccount" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="Auth_CreateOne" xml:space="preserve">
+    <value>أنشئ حسابًا</value>
+  </data>
+  <data name="Auth_Register_HeroLead" xml:space="preserve">
+    <value>أنشئ حسابك لحجز الزيارات، ومتابعة أطبائك، وإدارة جميع مواعيدك في مكان واحد.</value>
+  </data>
+  <data name="Auth_Register_Feat1" xml:space="preserve">
+    <value>احجز موعدًا في أقل من دقيقة</value>
+  </data>
+  <data name="Auth_Register_Title" xml:space="preserve">
+    <value>أنشئ حسابك</value>
+  </data>
+  <data name="Auth_Register_Sub" xml:space="preserve">
+    <value>انضم إلى ClinicCare وابدأ الحجز في ثوانٍ.</value>
+  </data>
+  <data name="Auth_RegisterAs" xml:space="preserve">
+    <value>سجّل بصفتك</value>
+  </data>
+  <data name="Auth_HaveAccount" xml:space="preserve">
+    <value>لديك حساب بالفعل؟</value>
+  </data>
+  <data name="Auth_ShowPassword" xml:space="preserve">
+    <value>إظهار كلمة المرور</value>
+  </data>
+  <data name="Auth_PhEmail" xml:space="preserve">
+    <value>you@gmail.com</value>
+  </data>
+  <data name="Auth_PhFullName" xml:space="preserve">
+    <value>مثال: أحمد محمد</value>
+  </data>
+  <data name="Auth_PhUsername" xml:space="preserve">
+    <value>ahmed.m</value>
+  </data>
+  <data name="Auth_PhPhone" xml:space="preserve">
+    <value>+20 100 000 0000</value>
+  </data>
+  <data name="Auth_Strength_Weak" xml:space="preserve">
+    <value>ضعيفة</value>
+  </data>
+  <data name="Auth_Strength_Fair" xml:space="preserve">
+    <value>مقبولة</value>
+  </data>
+  <data name="Auth_Strength_Good" xml:space="preserve">
+    <value>جيدة</value>
+  </data>
+  <data name="Auth_Strength_Strong" xml:space="preserve">
+    <value>قوية</value>
+  </data>
+  <data name="Valid_DoctorRequired" xml:space="preserve">
+    <value>الطبيب مطلوب</value>
+  </data>
+  <data name="Valid_DateRequired" xml:space="preserve">
+    <value>تاريخ الموعد مطلوب</value>
+  </data>
+  <data name="Valid_StartTimeRequired" xml:space="preserve">
+    <value>وقت البدء مطلوب</value>
+  </data>
+  <data name="Valid_NotesMax" xml:space="preserve">
+    <value>يجب ألا تتجاوز الملاحظات 500 حرف</value>
+  </data>
+  <data name="Status_Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Status_Confirmed" xml:space="preserve">
+    <value>مؤكد</value>
+  </data>
+  <data name="Status_Cancelled" xml:space="preserve">
+    <value>ملغي</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>صحتك، على بُعد موعد واحد.</value>
+  </data>
+  <data name="Home_HeroLead" xml:space="preserve">
+    <value>يربط ClinicCare المرضى بالأطباء المتخصصين. اختر تخصصًا، واطّلع على الجدول الأسبوعي الحقيقي للطبيب، واحجز موعدًا — تبدأ زيارتك بحالة قيد الانتظار ويؤكدها الطبيب.</value>
+  </data>
+  <data name="Home_Check_Slots" xml:space="preserve">
+    <value>مواعيد متاحة حقيقية</value>
+  </data>
+  <data name="Home_Check_Confirmed" xml:space="preserve">
+    <value>زيارات يؤكدها الطبيب</value>
+  </data>
+  <data name="Home_Check_History" xml:space="preserve">
+    <value>سجل زيارات كامل</value>
+  </data>
+  <data name="Home_HeroBadge" xml:space="preserve">
+    <value>رعاية موثوقة</value>
+  </data>
+  <data name="Home_HeroNext_Title" xml:space="preserve">
+    <value>المتاح التالي اليوم</value>
+  </data>
+  <data name="Home_HeroNext_Text" xml:space="preserve">
+    <value>ينشر الأطباء مواعيد AvailabilitySlots الأسبوعية — اختر أي وقت متاح وسيكون لك.</value>
+  </data>
+  <data name="Home_HeroPhotoAlt" xml:space="preserve">
+    <value>طبيب يستشير مريضًا</value>
+  </data>
+  <data name="Home_Stat_Doctors" xml:space="preserve">
+    <value>أطباء متخصصون</value>
+  </data>
+  <data name="Home_Stat_Specialties" xml:space="preserve">
+    <value>التخصصات</value>
+  </data>
+  <data name="Home_Stat_Appointments" xml:space="preserve">
+    <value>مواعيد محجوزة</value>
+  </data>
+  <data name="Home_Stat_Patients" xml:space="preserve">
+    <value>مرضى مسجلون</value>
+  </data>
+  <data name="Home_Spec_Title" xml:space="preserve">
+    <value>تصفح حسب التخصص</value>
+  </data>
+  <data name="Home_Spec_Sub" xml:space="preserve">
+    <value>كل تخصص هو صف في جدول Specialties — وكل طبيب ينتمي إلى تخصص واحد بالضبط. اضغط على بطاقة التخصص لفتح دليل الأطباء.</value>
+  </data>
+  <data name="Home_Spec_Empty" xml:space="preserve">
+    <value>لا توجد تخصصات بعد — ستظهر هنا فور إضافة الأطباء.</value>
+  </data>
+  <data name="Home_Spec_FallbackDesc" xml:space="preserve">
+    <value>تعرّف على أطباء هذا التخصص.</value>
+  </data>
+  <data name="Home_Spec_DoctorSingular" xml:space="preserve">
+    <value>طبيب</value>
+  </data>
+  <data name="Home_Spec_DoctorPlural" xml:space="preserve">
+    <value>أطباء</value>
+  </data>
+  <data name="Home_ViewBook" xml:space="preserve">
+    <value>عرض وحجز</value>
+  </data>
+  <data name="Home_Spec_General" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="Home_How_Title" xml:space="preserve">
+    <value>كيف يعمل الحجز</value>
+  </data>
+  <data name="Home_How_Sub" xml:space="preserve">
+    <value>نفس التدفق الذي سينفذه نظام ASP.NET الخلفي — كل خطوة ترتبط بالجداول التي تتعامل معها.</value>
+  </data>
+  <data name="Home_Step1_Text" xml:space="preserve">
+    <value>سجّل ببريد Gmail واختر دورك — مريض أو طبيب أو مسؤول. ينشئ نظام Identity حسابك ويربط الدور بك.</value>
+  </data>
+  <data name="Home_Step1_DB" xml:space="preserve">
+    <value>كتابة ← AspNetUsers + AspNetUserRoles</value>
+  </data>
+  <data name="Home_Step2_Title" xml:space="preserve">
+    <value>اختر طبيبًا وموعدًا</value>
+  </data>
+  <data name="Home_Step2_Text" xml:space="preserve">
+    <value>ينشر الأطباء جدولًا أسبوعيًا. اختر تاريخًا وأحد الأوقات المتاحة المولّدة من موعد ذلك اليوم.</value>
+  </data>
+  <data name="Home_Step2_DB" xml:space="preserve">
+    <value>قراءة ← Doctors + AvailabilitySlots</value>
+  </data>
+  <data name="Home_Step3_Title" xml:space="preserve">
+    <value>الطبيب يؤكد زيارتك</value>
+  </data>
+  <data name="Home_Step3_Text" xml:space="preserve">
+    <value>يُحفظ حجزك بحالة قيد الانتظار. يؤكدها الطبيب، وفي يوم الزيارة تصبح مكتملة — أو يمكن لأي من الطرفين إلغاؤها.</value>
+  </data>
+  <data name="Home_Step3_DB" xml:space="preserve">
+    <value>كتابة ← Appointments (Status)</value>
+  </data>
+  <data name="Home_Tips_Title" xml:space="preserve">
+    <value>نصائح صحية</value>
+  </data>
+  <data name="Home_Tips_Sub" xml:space="preserve">
+    <value>عادات صغيرة، فرق حقيقي — أشياء يتمنى أطباؤنا أن يعرفها كل مريض.</value>
+  </data>
+  <data name="Home_Tip_Hydration_Title" xml:space="preserve">
+    <value>اشرب الماء باستمرار</value>
+  </data>
+  <data name="Home_Tip_Hydration_Text" xml:space="preserve">
+    <value>اهدف إلى شرب 6–8 أكواب من الماء يوميًا. ستشعر كليتاك وبشرتك ومستوى طاقتك بالفرق.</value>
+  </data>
+  <data name="Home_Tip_Sleep_Title" xml:space="preserve">
+    <value>نم 7–9 ساعات</value>
+  </data>
+  <data name="Home_Tip_Sleep_Text" xml:space="preserve">
+    <value>النوم المنتظم يرمم الجسم ويقوّي الذاكرة. حافظ على موعد نوم ثابت — حتى في عطلة نهاية الأسبوع.</value>
+  </data>
+  <data name="Home_Tip_Move_Title" xml:space="preserve">
+    <value>تحرك كل يوم</value>
+  </data>
+  <data name="Home_Tip_Move_Text" xml:space="preserve">
+    <value>مجرد 30 دقيقة من المشي يوميًا يقلل خطر أمراض القلب والسكري.</value>
+  </data>
+  <data name="Home_Tip_Food_Title" xml:space="preserve">
+    <value>كُل بألوان قوس قزح</value>
+  </data>
+  <data name="Home_Tip_Food_Text" xml:space="preserve">
+    <value>املأ نصف طبقك بالخضروات والفواكه بألوان مختلفة — كل لون يحمل فيتامينات مختلفة.</value>
+  </data>
+  <data name="Home_Tip_Medicine_Title" xml:space="preserve">
+    <value>تناول الدواء في موعده</value>
+  </data>
+  <data name="Home_Tip_Medicine_Text" xml:space="preserve">
+    <value>أكمل الجرعة كاملة كما وصفها طبيبك، ولا تشارك الوصفات أو الجرعات مع الآخرين أبدًا.</value>
+  </data>
+  <data name="Home_Tip_Checkups_Title" xml:space="preserve">
+    <value>لا تفوّت الفحوصات الدورية</value>
+  </data>
+  <data name="Home_Tip_Checkups_Text" xml:space="preserve">
+    <value>الفحص السنوي يكشف مشاكل ضغط الدم والسكر والكوليسترول مبكرًا — عندما يكون علاجها أسهل.</value>
+  </data>
+  <data name="Home_Prep_Title" xml:space="preserve">
+    <value>قبل زيارتك</value>
+  </data>
+  <data name="Home_Prep_Arrive" xml:space="preserve">
+    <value>احضر قبل الموعد بـ 10 دقائق، ومعك بطاقة هويتك.</value>
+  </data>
+  <data name="Home_Prep_Meds" xml:space="preserve">
+    <value>أحضر قائمة بالأدوية التي تتناولها حاليًا.</value>
+  </data>
+  <data name="Home_Prep_Symptoms" xml:space="preserve">
+    <value>دوّن أعراضك — ومتى بدأت.</value>
+  </data>
+  <data name="Home_Prep_Reports" xml:space="preserve">
+    <value>أحضر التقارير أو الفحوصات السابقة إن وجدت.</value>
+  </data>
+  <data name="Home_Prep_Allergies" xml:space="preserve">
+    <value>أخبر الطبيب عن أي حساسية تعرفها لديك.</value>
+  </data>
+  <data name="Home_Prep_Mistake" xml:space="preserve">
+    <value>حجزت بالخطأ؟ ألغِ من صفحة مواعيدي حتى يصبح الموعد متاحًا لشخص آخر.</value>
+  </data>
+  <data name="Home_Doctors_Title" xml:space="preserve">
+    <value>تعرّف على أطبائنا</value>
+  </data>
+  <data name="Home_Doctors_Sub" xml:space="preserve">
+    <value>الملف الشخصي للطبيب هو صف في جدول Doctors مرتبط بحساب مستخدم واحد وتخصص واحد.</value>
+  </data>
+  <data name="Home_Doctors_Empty" xml:space="preserve">
+    <value>لا يوجد أطباء متاحون بعد — يرجى العودة لاحقًا.</value>
+  </data>
+  <data name="Home_Doctor_BioFallback" xml:space="preserve">
+    <value>متخصص في {0}.</value>
+  </data>
+  <data name="Home_Doctor_Prefix" xml:space="preserve">
+    <value>د. </value>
+  </data>
+  <data name="Home_Faq_Title" xml:space="preserve">
+    <value>الأسئلة الشائعة</value>
+  </data>
+  <data name="Home_Faq_Sub" xml:space="preserve">
+    <value>كل ما يسأله المريض الجديد عادةً قبل الحجز.</value>
+  </data>
+  <data name="Home_Faq_Q1" xml:space="preserve">
+    <value>كيف أحجز موعدًا؟</value>
+  </data>
+  <data name="Home_Faq_A1" xml:space="preserve">
+    <value>أنشئ حسابك، واختر طبيبًا، ثم اختر تاريخًا وأحد الأوقات المتاحة من الجدول الأسبوعي للطبيب. تُحفظ زيارتك فورًا بحالة قيد الانتظار.</value>
+  </data>
+  <data name="Home_Faq_Q2" xml:space="preserve">
+    <value>ماذا يعني «قيد الانتظار»؟</value>
+  </data>
+  <data name="Home_Faq_A2" xml:space="preserve">
+    <value>لم يؤكد الطبيب زيارتك بعد. فور تأكيدها تظهر بحالة مؤكد، وبعد حدوث الزيارة تصبح مكتملة.</value>
+  </data>
+  <data name="Home_Faq_Q3" xml:space="preserve">
+    <value>كيف ألغي زيارة؟</value>
+  </data>
+  <data name="Home_Faq_A3" xml:space="preserve">
+    <value>افتح صفحة مواعيدي وألغِ أي زيارة قيد الانتظار أو مؤكدة. تريد وقتًا آخر؟ ألغِ واحجز مجددًا — يُتحقق من الوقت الجديد مقابل التوفر الحقيقي للطبيب.</value>
+  </data>
+  <data name="Home_Faq_Q4" xml:space="preserve">
+    <value>هل يمكنني الحجز لأحد أفراد العائلة؟</value>
+  </data>
+  <data name="Home_Faq_A4" xml:space="preserve">
+    <value>كل حجز مرتبط بالحساب الذي أنشأه، لذا يحجز كل مريض من حسابه الخاص — وهذا يحافظ على فصل سجل زيارات كل شخص وخصوصيته.</value>
+  </data>
+  <data name="Home_Faq_Q5" xml:space="preserve">
+    <value>ماذا أحضر معي إلى الزيارة؟</value>
+  </data>
+  <data name="Home_Faq_A5" xml:space="preserve">
+    <value>بطاقة هويتك، وقائمة بالأدوية التي تتناولها، وأي تقارير أو فحوصات سابقة — قائمة التحقق في قسم النصائح الصحية أعلاه تغطي كل ذلك.</value>
+  </data>
+  <data name="Home_Cta_Title" xml:space="preserve">
+    <value>مستعد لرؤية طبيب؟</value>
+  </data>
+  <data name="Home_Cta_Text" xml:space="preserve">
+    <value>أطباء حقيقيون، وجداول أسبوعية حقيقية، وحجز يستغرق أقل من دقيقة. موعدك الأول على بُعد نقرة واحدة.</value>
+  </data>
+  <data name="Doctor_Index_Count" xml:space="preserve">
+    <value>{0} طبيب في الدليل.</value>
+  </data>
+  <data name="Doctor_Index_Add" xml:space="preserve">
+    <value>إضافة طبيب</value>
+  </data>
+  <data name="Doctor_Index_EmptyTitle" xml:space="preserve">
+    <value>لا يوجد أطباء</value>
+  </data>
+  <data name="Doctor_Index_EmptyText" xml:space="preserve">
+    <value>أضف أول طبيب للبدء.</value>
+  </data>
+  <data name="Doctor_Index_Consultation" xml:space="preserve">
+    <value>استشارة لمدة {0} دقيقة</value>
+  </data>
+  <data name="Doctor_Index_Book" xml:space="preserve">
+    <value>احجز</value>
+  </data>
+  <data name="Doctor_Index_Deactivate" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Doctor_Index_Activate" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="Doctor_Index_DeleteConfirm" xml:space="preserve">
+    <value>حذف هذا الطبيب؟ لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Doctor_Create_Heading" xml:space="preserve">
+    <value>إضافة طبيب جديد</value>
+  </data>
+  <data name="Doctor_Create_Sub" xml:space="preserve">
+    <value>أنشئ ملفًا شخصيًا لطبيب — سيظهر في دليل الأطباء فور تفعيله.</value>
+  </data>
+  <data name="Doctor_Create_PhName" xml:space="preserve">
+    <value>مثال: د. سارة أحمد</value>
+  </data>
+  <data name="Doctor_Create_PhEmail" xml:space="preserve">
+    <value>doctor@clinic.com</value>
+  </data>
+  <data name="Doctor_Create_PhPhone" xml:space="preserve">
+    <value>01xxxxxxxxx</value>
+  </data>
+  <data name="Doctor_Create_PhBio" xml:space="preserve">
+    <value>نبذة قصيرة تظهر في الملف الشخصي للطبيب (اختياري)</value>
+  </data>
+  <data name="Doctor_Create_UploadHint" xml:space="preserve">
+    <value>اضغط على الدائرة لرفع صورة (JPG / PNG)</value>
+  </data>
+  <data name="Doctor_Create_UploadTitle" xml:space="preserve">
+    <value>اضغط لرفع صورة</value>
+  </data>
+  <data name="Doctor_Create_PhotoAlt" xml:space="preserve">
+    <value>معاينة صورة الطبيب</value>
+  </data>
+  <data name="Doctor_Create_PreviewLabel" xml:space="preserve">
+    <value>معاينة الدليل</value>
+  </data>
+  <data name="Doctor_Create_PreviewName" xml:space="preserve">
+    <value>اسم الطبيب</value>
+  </data>
+  <data name="Doctor_Create_PreviewSpecialty" xml:space="preserve">
+    <value>التخصص</value>
+  </data>
+  <data name="Doctor_Create_Submit" xml:space="preserve">
+    <value>إنشاء الطبيب</value>
+  </data>
+  <data name="Doctor_Update_Title" xml:space="preserve">
+    <value>تعديل الطبيب</value>
+  </data>
+  <data name="Doctor_Update_Sub" xml:space="preserve">
+    <value>تعديل الملف الشخصي لـ {0} — تسري التعديلات على الدليل فورًا.</value>
+  </data>
+  <data name="Doctor_Update_UploadHint" xml:space="preserve">
+    <value>اضغط على الدائرة لاستبدال الصورة — اتركها فارغة للاحتفاظ بالصورة الحالية</value>
+  </data>
+  <data name="Doctor_Update_UploadTitle" xml:space="preserve">
+    <value>اضغط لرفع صورة جديدة</value>
+  </data>
+  <data name="Appt_Create_Title" xml:space="preserve">
+    <value>حجز موعد</value>
+  </data>
+  <data name="Appt_Create_PanelTitle" xml:space="preserve">
+    <value>احجز موعدًا</value>
+  </data>
+  <data name="Appt_Create_SelectDoctor" xml:space="preserve">
+    <value>اختر طبيبًا</value>
+  </data>
+  <data name="Appt_Create_SelectDoctorSub" xml:space="preserve">
+    <value>سيظهر ملفه الشخصي وجدوله وأوقاته المتاحة هنا</value>
+  </data>
+  <data name="Appt_Create_PickDoctorBio" xml:space="preserve">
+    <value>اختر طبيبًا أعلاه لقراءة نبذته.</value>
+  </data>
+  <data name="Appt_Create_DurationEmpty" xml:space="preserve">
+    <value>مدة الاستشارة: —</value>
+  </data>
+  <data name="Appt_Create_DaysEmpty" xml:space="preserve">
+    <value>أيام العمل: —</value>
+  </data>
+  <data name="Appt_Create_Duration" xml:space="preserve">
+    <value>مدة الاستشارة: {0} دقيقة</value>
+  </data>
+  <data name="Appt_Create_Days" xml:space="preserve">
+    <value>أيام العمل: {0}</value>
+  </data>
+  <data name="Appt_Create_NoBio" xml:space="preserve">
+    <value>لم تُضف نبذة لهذا الطبيب بعد.</value>
+  </data>
+  <data name="Appt_Create_NoDoctorYet" xml:space="preserve">
+    <value>لم يُختر طبيب بعد.</value>
+  </data>
+  <data name="Appt_Create_NoSchedule" xml:space="preserve">
+    <value>ليس لهذا الطبيب جدول أسبوعي بعد.</value>
+  </data>
+  <data name="Appt_Create_LoadFail" xml:space="preserve">
+    <value>تعذّر تحميل هذا الطبيب</value>
+  </data>
+  <data name="Appt_Create_SchedNote" xml:space="preserve">
+    <value>هذه الصفوف هي سجلات AvailabilitySlot الخاصة بالطبيب. يولّد لوحة الحجز الأوقات القابلة للحجز من الموعد المطابق ليوم الأسبوع للتاريخ المختار.</value>
+  </data>
+  <data name="Appt_Create_ColDay" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Appt_Create_ColHours" xml:space="preserve">
+    <value>ساعات العمل</value>
+  </data>
+  <data name="Appt_Create_ColSlot" xml:space="preserve">
+    <value>مدة الموعد</value>
+  </data>
+  <data name="Appt_Create_EveryMin" xml:space="preserve">
+    <value>كل {0} دقيقة</value>
+  </data>
+  <data name="Appt_Create_ChooseDate" xml:space="preserve">
+    <value>اختر تاريخًا</value>
+  </data>
+  <data name="Appt_Create_AvailTimes" xml:space="preserve">
+    <value>الأوقات المتاحة</value>
+  </data>
+  <data name="Appt_Create_TimesEmpty" xml:space="preserve">
+    <value>اختر طبيبًا وتاريخًا لعرض الأوقات المتاحة.</value>
+  </data>
+  <data name="Appt_Create_TimesLoading" xml:space="preserve">
+    <value>جارٍ تحميل الأوقات المتاحة...</value>
+  </data>
+  <data name="Appt_Create_NoTimes" xml:space="preserve">
+    <value>لا توجد أوقات متاحة في هذا اليوم — جرّب تاريخًا آخر.</value>
+  </data>
+  <data name="Appt_Create_TimesFail" xml:space="preserve">
+    <value>تعذّر تحميل الأوقات — غيّر التاريخ أو الطبيب وحاول مجددًا.</value>
+  </data>
+  <data name="Appt_Create_TimesHint" xml:space="preserve">
+    <value>تُعرض الأوقات المتاحة فقط — الأوقات المحجوزة أو المنقضية لا تظهر هنا أبدًا.</value>
+  </data>
+  <data name="Appt_Create_PickTimeFirst" xml:space="preserve">
+    <value>اختر أحد الأوقات المتاحة أولًا.</value>
+  </data>
+  <data name="Appt_Create_NotesLabel" xml:space="preserve">
+    <value>سبب الزيارة (اختياري)</value>
+  </data>
+  <data name="Appt_Create_NotesPh" xml:space="preserve">
+    <value>صف باختصار أعراضك أو سبب زيارتك...</value>
+  </data>
+  <data name="Appt_Create_Confirm" xml:space="preserve">
+    <value>تأكيد الحجز</value>
+  </data>
+  <data name="Appt_Create_PendingNote" xml:space="preserve">
+    <value>يُحفظ موعدك بحالة قيد الانتظار حتى يؤكده الطبيب.</value>
+  </data>
+  <data name="Appt_Index_Title" xml:space="preserve">
+    <value>المواعيد</value>
+  </data>
+  <data name="Appt_Index_Sub" xml:space="preserve">
+    <value>{0} حجز في النظام — كل الحجوزات، الأحدث أولاً حسب ترتيب الخدمة.</value>
+  </data>
+  <data name="Appt_Index_EmptyTitle" xml:space="preserve">
+    <value>لا توجد مواعيد بعد</value>
+  </data>
+  <data name="Appt_Index_EmptyText" xml:space="preserve">
+    <value>ستظهر هنا الحجوزات التي يجريها المرضى.</value>
+  </data>
+  <data name="Appt_Confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="Appt_Complete" xml:space="preserve">
+    <value>إتمام</value>
+  </data>
+  <data name="Appt_CancelConfirm" xml:space="preserve">
+    <value>إلغاء هذا الموعد؟</value>
+  </data>
+  <data name="Appt_Schedule_Title" xml:space="preserve">
+    <value>جدول الطبيب</value>
+  </data>
+  <data name="Appt_Schedule_SubNamed" xml:space="preserve">
+    <value>د. {0} — {1} · {2} موعد في هذا اليوم، مرتبة حسب الوقت.</value>
+  </data>
+  <data name="Appt_Schedule_Sub" xml:space="preserve">
+    <value>{0} موعد في هذا اليوم، مرتبة حسب الوقت.</value>
+  </data>
+  <data name="Appt_Schedule_Show" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="Appt_Schedule_PrevDay" xml:space="preserve">
+    <value>اليوم السابق</value>
+  </data>
+  <data name="Appt_Schedule_NextDay" xml:space="preserve">
+    <value>اليوم التالي</value>
+  </data>
+  <data name="Appt_Schedule_EmptyTitle" xml:space="preserve">
+    <value>لا توجد مواعيد في هذا اليوم</value>
+  </data>
+  <data name="Appt_Schedule_EmptyText" xml:space="preserve">
+    <value>ليس لديك مواعيد محجوزة في {0} — جرّب يومًا آخر.</value>
+  </data>
+  <data name="Appt_Patient_Title" xml:space="preserve">
+    <value>مواعيد المريض</value>
+  </data>
+  <data name="Appt_Patient_SubNamed" xml:space="preserve">
+    <value>{0} — {1} موعد في المجموع.</value>
+  </data>
+  <data name="Appt_Patient_Sub" xml:space="preserve">
+    <value>{0} موعد في المجموع.</value>
+  </data>
+  <data name="Appt_Patient_EmptyText" xml:space="preserve">
+    <value>لم يحجز هذا المريض أي موعد حتى الآن.</value>
+  </data>
+  <data name="Appt_Mine_Sub" xml:space="preserve">
+    <value>{0} موعد — الأحدث أولاً.</value>
+  </data>
+  <data name="Appt_Mine_BookNew" xml:space="preserve">
+    <value>احجز موعدًا جديدًا</value>
+  </data>
+  <data name="Appt_Mine_EmptyTitle" xml:space="preserve">
+    <value>ليس لديك مواعيد بعد</value>
+  </data>
+  <data name="Appt_Mine_EmptyText" xml:space="preserve">
+    <value>اختر طبيبًا واحجز زيارتك الأولى من {0}.</value>
+  </data>
+  <data name="Slot_Index_Title" xml:space="preserve">
+    <value>مواعيد الإتاحة</value>
+  </data>
+  <data name="Slot_Index_Sub" xml:space="preserve">
+    <value>{0} موعد متاح — النوافذ الأسبوعية التي يمكن للمرضى الحجز فيها.</value>
+  </data>
+  <data name="Slot_Index_Add" xml:space="preserve">
+    <value>إضافة موعد متاح جديد</value>
+  </data>
+  <data name="Slot_Index_EmptyTitle" xml:space="preserve">
+    <value>لا توجد مواعيد متاحة بعد</value>
+  </data>
+  <data name="Slot_Index_EmptyText" xml:space="preserve">
+    <value>أضف أول موعد متاح للبدء.</value>
+  </data>
+  <data name="Slot_Index_DeleteConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من حذف هذا الموعد؟</value>
+  </data>
+  <data name="Slot_Create_Title" xml:space="preserve">
+    <value>إضافة موعد متاح</value>
+  </data>
+  <data name="Slot_Create_Sub" xml:space="preserve">
+    <value>الموعد الواحد = مناوبة متصلة واحدة لطبيب في يوم من أيام الأسبوع — تتكرر كل أسبوع.</value>
+  </data>
+  <data name="Slot_Create_SelectDay" xml:space="preserve">
+    <value>-- اختر اليوم --</value>
+  </data>
+  <data name="Slot_Create_TimeError" xml:space="preserve">
+    <value>يجب أن يكون وقت الانتهاء بعد وقت البدء.</value>
+  </data>
+  <data name="Slot_Create_Example" xml:space="preserve">
+    <value>مثال: الأحد، 09:00 → 13:00 يعني أنّ الطبيب متاح للحجز كل صباح أحد.</value>
+  </data>
+  <data name="Slot_Details_Title" xml:space="preserve">
+    <value>تفاصيل الموعد</value>
+  </data>
+  <data name="Slot_Details_Sub" xml:space="preserve">
+    <value>نافذة إتاحة أسبوعية — تتكرر كل أسبوع في نفس اليوم.</value>
+  </data>
+  <data name="Slot_Details_DoctorSub" xml:space="preserve">
+    <value>الإتاحة الأسبوعية للطبيب</value>
+  </data>
+  <data name="Slot_Details_Repeats" xml:space="preserve">
+    <value>يتكرر</value>
+  </data>
+  <data name="Slot_Details_Every" xml:space="preserve">
+    <value>كل {0}</value>
+  </data>
+  <data name="Slot_Details_Hours" xml:space="preserve">
+    <value>{0} ساعات</value>
+  </data>
+  <data name="Slot_Details_HoursMin" xml:space="preserve">
+    <value>{0} س {1} د</value>
+  </data>
+  <data name="Slot_Edit_Title" xml:space="preserve">
+    <value>تعديل موعد متاح</value>
+  </data>
+  <data name="Slot_Edit_Sub" xml:space="preserve">
+    <value>حدّث الطبيب أو اليوم أو الأوقات أو حالة هذا الموعد الأسبوعي.</value>
+  </data>
+  <data name="Slot_Edit_SelectDoctor" xml:space="preserve">
+    <value>-- اختر الطبيب --</value>
+  </data>
+  <data name="Slot_Edit_SelectDay" xml:space="preserve">
+    <value>-- اختر اليوم --</value>
+  </data>
+  <data name="Slot_Edit_PauseHint" xml:space="preserve">
+    <value>أوقف تشغيله لإيقاف هذا الموعد مؤقتًا (عطلات، إجازة) دون حذفه.</value>
+  </data>
+  <data name="Spec_Index_Sub" xml:space="preserve">
+    <value>{0} تخصص — تغذي نموذج الطبيب والصفحة الرئيسية.</value>
+  </data>
+  <data name="Spec_Index_Add" xml:space="preserve">
+    <value>إنشاء تخصص جديد</value>
+  </data>
+  <data name="Spec_Index_EmptyTitle" xml:space="preserve">
+    <value>لا توجد تخصصات بعد</value>
+  </data>
+  <data name="Spec_Index_EmptyText" xml:space="preserve">
+    <value>أنشئ أول تخصص للبدء.</value>
+  </data>
+  <data name="Spec_Index_DeleteConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من حذف هذا التخصص؟</value>
+  </data>
+  <data name="Spec_Create_Title" xml:space="preserve">
+    <value>إنشاء تخصص</value>
+  </data>
+  <data name="Spec_Create_Sub" xml:space="preserve">
+    <value>أضف تخصصًا طبيًا — سيصبح متاحًا في نموذج الطبيب فورًا.</value>
+  </data>
+  <data name="Spec_Create_PhName" xml:space="preserve">
+    <value>مثال: طب القلب</value>
+  </data>
+  <data name="Spec_Create_PhDesc" xml:space="preserve">
+    <value>ما يغطيه هذا التخصص — يظهر في الصفحة الرئيسية ودليل الأطباء (اختياري)</value>
+  </data>
+  <data name="Spec_Create_DescHint" xml:space="preserve">
+    <value>اجعله قصيرًا: جملة أو جملتان تكفيان.</value>
+  </data>
+  <data name="Spec_Details_Title" xml:space="preserve">
+    <value>تفاصيل التخصص</value>
+  </data>
+  <data name="Spec_Details_Sub" xml:space="preserve">
+    <value>كل شيء عن هذا التخصص في مكان واحد.</value>
+  </data>
+  <data name="Spec_Details_SubId" xml:space="preserve">
+    <value>تخصص طبي · #{0}</value>
+  </data>
+  <data name="Spec_Details_NoDesc" xml:space="preserve">
+    <value>لم يُضف وصف لهذا التخصص بعد.</value>
+  </data>
+  <data name="Spec_Edit_Title" xml:space="preserve">
+    <value>تعديل التخصص</value>
+  </data>
+  <data name="Spec_Edit_Sub" xml:space="preserve">
+    <value>تعديل {0} — تظهر التعديلات في الموقع كله فورًا.</value>
+  </data>
+  <data name="Admin_Users_Sub" xml:space="preserve">
+    <value>كل حساب مسجل في النظام — مرضى وأطباء ومسؤولون.</value>
+  </data>
+  <data name="Admin_Users_Add" xml:space="preserve">
+    <value>إضافة مستخدم</value>
+  </data>
+  <data name="Admin_Users_SearchPh" xml:space="preserve">
+    <value>ابحث بالاسم أو البريد الإلكتروني أو الهاتف...</value>
+  </data>
+  <data name="Admin_Users_FilterLabel" xml:space="preserve">
+    <value>تصفية حسب الحالة</value>
+  </data>
+  <data name="Admin_Users_FilterAll" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Admin_Users_EmptyTitle" xml:space="preserve">
+    <value>لا يوجد مستخدمون بعد</value>
+  </data>
+  <data name="Admin_Users_EmptyText" xml:space="preserve">
+    <value>لا يوجد مستخدمون مسجلون لعرضهم. أنشئ أول حساب للبدء.</value>
+  </data>
+  <data name="Admin_Users_ColUser" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="Admin_Users_IdLabel" xml:space="preserve">
+    <value>المعرف: {0}</value>
+  </data>
+  <data name="Admin_Users_DeactivateTitle" xml:space="preserve">
+    <value>إيقاف المستخدم</value>
+  </data>
+  <data name="Admin_Users_ActivateTitle" xml:space="preserve">
+    <value>تفعيل المستخدم</value>
+  </data>
+  <data name="Admin_Users_EditTitle" xml:space="preserve">
+    <value>تعديل المستخدم</value>
+  </data>
+  <data name="Admin_Users_MakeAdminTitle" xml:space="preserve">
+    <value>جعل هذا المستخدم مسؤولًا</value>
+  </data>
+  <data name="Admin_Users_MakeDoctorTitle" xml:space="preserve">
+    <value>جعل هذا المستخدم طبيبًا</value>
+  </data>
+  <data name="Admin_Users_DeleteTitle" xml:space="preserve">
+    <value>حذف المستخدم</value>
+  </data>
+  <data name="Admin_Users_MakeAdminConfirm" xml:space="preserve">
+    <value>جعل {0} مسؤولًا؟</value>
+  </data>
+  <data name="Admin_Users_MakeDoctorConfirm" xml:space="preserve">
+    <value>جعل {0} طبيبًا؟</value>
+  </data>
+  <data name="Admin_Users_DeleteConfirm" xml:space="preserve">
+    <value>حذف {0}؟ لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Admin_Users_NoResultsTitle" xml:space="preserve">
+    <value>لا يوجد مستخدمون يطابقون بحثك</value>
+  </data>
+  <data name="Admin_Users_NoResultsText" xml:space="preserve">
+    <value>جرّب اسمًا أو بريدًا إلكترونيًا أو رقم هاتف مختلفًا — أو امسح تصفية الحالة.</value>
+  </data>
+  <data name="Ctrl_Doctor_NoDoctors" xml:space="preserve">
+    <value>لا يوجد أطباء.</value>
+  </data>
+  <data name="Ctrl_Doctor_CreateError" xml:space="preserve">
+    <value>حدث خطأ أثناء إنشاء الطبيب: {0}</value>
+  </data>
+  <data name="Ctrl_Doctor_DeleteFailed" xml:space="preserve">
+    <value>تعذّر حذف الطبيب.</value>
+  </data>
+  <data name="Ctrl_Doctor_ToggleFailed" xml:space="preserve">
+    <value>تعذّر تبديل حالة التفعيل.</value>
+  </data>
+  <data name="Ctrl_Doctor_UpdateFailed" xml:space="preserve">
+    <value>تعذّر تحديث الطبيب.</value>
+  </data>
+  <data name="Ctrl_Appt_DoctorNotFound" xml:space="preserve">
+    <value>لم يُعثر على الملف الشخصي للطبيب.</value>
+  </data>
+  <data name="Home_HeroTitle_Line1" xml:space="preserve">
+    <value>صحتك،</value>
+  </data>
+  <data name="Home_HeroTitle_Line2" xml:space="preserve">
+    <value>على بُعد موعد</value>
+  </data>
+  <data name="Home_HeroTitle_Teal" xml:space="preserve">
+    <value>واحد.</value>
+  </data>
+  <data name="Home_HeroLead_Part1" xml:space="preserve">
+    <value>يربط ClinicCare المرضى بالأطباء المتخصصين. اختر تخصصًا، واطّلع على الجدول الأسبوعي الحقيقي للطبيب، واحجز موعدًا — تبدأ زيارتك بحالة</value>
+  </data>
+  <data name="Home_HeroLead_Part2" xml:space="preserve">
+    <value>ويؤكدها الطبيب.</value>
+  </data>
+  <data name="Home_Step1_Title" xml:space="preserve">
+    <value>أنشئ حسابك</value>
+  </data>
+  <data name="Home_Step_DB_Writes" xml:space="preserve">
+    <value>كتابة ←</value>
+  </data>
+  <data name="Home_Step_DB_Reads" xml:space="preserve">
+    <value>قراءة ←</value>
+  </data>
+  <data name="Home_Step3_Text_Part1" xml:space="preserve">
+    <value>يُحفظ حجزك بحالة</value>
+  </data>
+  <data name="Home_Step3_Text_Part2" xml:space="preserve">
+    <value>. يؤكدها الطبيب، وفي يوم الزيارة تصبح</value>
+  </data>
+  <data name="Home_Step3_Text_Part3" xml:space="preserve">
+    <value>— أو يمكن لأي من الطرفين إلغاؤها.</value>
+  </data>
+  <data name="Home_Faq_A1_Part1" xml:space="preserve">
+    <value>أنشئ حسابك، واختر طبيبًا، ثم اختر تاريخًا وأحد الأوقات المتاحة من الجدول الأسبوعي للطبيب. تُحفظ زيارتك فورًا بحالة</value>
+  </data>
+  <data name="Home_Faq_A2_Part1" xml:space="preserve">
+    <value>لم يؤكد الطبيب زيارتك بعد. فور تأكيدها تظهر بحالة</value>
+  </data>
+  <data name="Home_Faq_A2_Part2" xml:space="preserve">
+    <value>، وبعد حدوث الزيارة تصبح</value>
+  </data>
+  <data name="Home_Faq_A3_Part1" xml:space="preserve">
+    <value>افتح</value>
+  </data>
+  <data name="Home_Faq_A3_Part2" xml:space="preserve">
+    <value>وألغِ أي زيارة قيد الانتظار أو مؤكدة. تريد وقتًا آخر؟ ألغِ واحجز مجددًا — يُتحقق من الوقت الجديد مقابل التوفر الحقيقي للطبيب.</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Appt_Create_PendingNote_Part1" xml:space="preserve">
+    <value>يُحفظ موعدك بحالة </value>
+  </data>
+  <data name="Appt_Create_PendingNote_Part2" xml:space="preserve">
+    <value> حتى يؤكده الطبيب.</value>
+  </data>
+  <data name="Appt_Patient_EmptyTitle" xml:space="preserve">
+    <value>لا توجد مواعيد بعد</value>
+  </data>
+</root>
