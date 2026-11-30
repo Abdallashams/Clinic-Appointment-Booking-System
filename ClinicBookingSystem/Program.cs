@@ -12,6 +12,8 @@ namespace ClinicBookingSystem
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+
             //LCALIZATION   
             builder.Services.AddControllersWithViews()
            .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)
@@ -20,6 +22,8 @@ namespace ClinicBookingSystem
                 options.DataAnnotationLocalizerProvider = (type, factory) =>
                 factory.Create(typeof(SharedResourse));
             });
+
+
 
             builder.Services.AddDbContext<ClinicDbContext>(options =>
                 options.UseSqlServer(

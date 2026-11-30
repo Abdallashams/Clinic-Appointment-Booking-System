@@ -220,7 +220,73 @@
             display: block;
             margin-bottom: .8rem;
         }
+
+
+
+
+    .filter-box {
+        background: #fff;
+        border: 1px solid #eef2f7;
+        border-radius: 16px;
+        padding: .85rem 1.1rem;
+        box-shadow: 0 8px 22px rgba(15, 42, 67, .05);
+        margin-bottom: 1.4rem;
+    }
+
+        .filter-box .form-label {
+            font-size: .84rem;
+            margin-bottom: .3rem;
+        }
+
+        .filter-box .form-control,
+        .filter-box .form-select {
+            border-radius: 9px;
+            border-color: #dbe4ee;
+            padding: .42rem .75rem;
+            font-size: .9rem;
+        }
+
+            .filter-box .form-control:focus,
+            .filter-box .form-select:focus {
+                border-color: var(--teal);
+                box-shadow: 0 0 0 .2rem rgba(13, 148, 136, .15);
+            }
+
+    .btn-filter {
+        background: linear-gradient(120deg, #0d9488, #0f766e);
+        color: #fff !important;
+        border: none;
+        border-radius: 9px;
+        padding: .44rem .95rem;
+        font-size: .88rem;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 5px 12px rgba(13, 148, 136, .2);
+    }
+
+        .btn-filter:hover {
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+
+    .btn-clear {
+        border: 1.5px solid #dbe4ee;
+        color: var(--navy);
+        background: #fff;
+        border-radius: 9px;
+        padding: .44rem .7rem;
+        font-size: .88rem;
+        font-weight: 600;
+    }
+
+        .btn-clear:hover {
+            border-color: var(--teal);
+            color: var(--teal-dark);
+        }
+
+
 </style>
+
 
 <div class="page-head">
     <div>
@@ -234,6 +300,64 @@
         </a>
     }
 </div>
+
+
+
+@{
+    var specialties = ViewBag.Specialties as List<SelectListItem> ?? new List<SelectListItem>();
+    var currentSearch = ViewBag.SearchName as string ?? "";
+    var currentSpecialty = ViewBag.SelectedSpecialtyId as int?;
+    bool hasFilter = !string.IsNullOrWhiteSpace(currentSearch) || currentSpecialty.HasValue;
+}
+
+<div class="filter-box">
+    <form asp-controller="Doctor" asp-action="Index" method="get" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label for="searchName" class="form-label fw-semibold" style="color: var(--navy);">
+                <i class="bi bi-search" style="color: var(--teal);"></i> @L["Doctor_Search_Name"]
+            </label>
+            <input type="text"
+                   id="searchName"
+                   name="searchName"
+                   value="@currentSearch"
+                   class="form-control"
+                   placeholder="@L["Doctor_Search_NamePlaceholder"]" />
+        </div>
+
+        <div class="col-md-4">
+            <label for="specialtyId" class="form-label fw-semibold" style="color: var(--navy);">
+                <i class="bi bi-heart-pulse" style="color: var(--teal);"></i> @L["Doctor_Search_Specialty"]
+            </label>
+            <select id="specialtyId" name="specialtyId" class="form-select">
+                <option value="">@L["Doctor_Search_AllSpecialties"]</option>
+                @foreach (var sp in specialties)
+                {
+                    if (currentSpecialty.HasValue && currentSpecialty.Value.ToString() == sp.Value)
+                    {
+                        <option value="@sp.Value" selected>@sp.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@sp.Value">@sp.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-center gap-2">
+            <button type="submit" class="btn btn-filter">
+                <i class="bi bi-funnel-fill"></i> @L["Common_Search"]
+            </button>
+            @if (hasFilter)
+            {
+                <a asp-controller="Doctor" asp-action="Index" class="btn btn-clear" title="@L["Common_Reset"]">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            }
+        </div>
+    </form>
+</div>
+
 
 @if (Model.Count == 0)
 {

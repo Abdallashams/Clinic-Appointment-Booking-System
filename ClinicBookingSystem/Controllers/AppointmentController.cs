@@ -16,8 +16,8 @@ namespace ClinicBookingSystem.Controllers
             this.appointmentservic = appointmentservic;
             this.doctorService = doctorService;
         }
-        [Authorize(Roles = "Admin")]
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Index()
         {

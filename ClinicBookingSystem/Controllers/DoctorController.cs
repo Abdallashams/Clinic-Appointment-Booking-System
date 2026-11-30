@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Threading.Tasks;
+
 
 namespace ClinicBookingSystem.Controllers
 {
@@ -14,16 +14,55 @@ namespace ClinicBookingSystem.Controllers
             this.doctorService = doctorService;
             this.specialtyService = specialtyService;
         }
-        public async Task<IActionResult> Index()
+
+
+        #region index Without Search and Filter
+        //public async Task<IActionResult> Index()
+        //{
+        //    var doctors = await doctorService.GetAll();
+        //    if (doctors == null || doctors.Count == 0)
+        //    {
+        //        ModelState.AddModelError(string.Empty, "No doctors found.");
+        //    }
+
+        //    return View(doctors);
+        //}
+        #endregion
+
+        public async Task<IActionResult> Index(string? searchName, int? specialtyId)
         {
-            var doctors = await doctorService.GetAll();
+            var doctors = await doctorService.GetAll(searchName, specialtyId);
+
+            var allDoctorsForSpecialties = (!string.IsNullOrWhiteSpace(searchName) || specialtyId.HasValue)
+                ? await doctorService.GetAll()
+                : doctors;
+
+            var specialties = allDoctorsForSpecialties
+                .Where(d => d.SpecialtyId > 0 && !string.IsNullOrWhiteSpace(d.SpecialtyName))
+                .GroupBy(d => d.SpecialtyId)
+                .Select(g => new SelectListItem
+                {
+                    Value = g.Key.ToString(),
+                    Text = g.First().SpecialtyName
+                })
+                .OrderBy(s => s.Text)
+                .ToList();
+
+            ViewBag.Specialties = specialties;
+            ViewBag.SearchName = searchName;
+            ViewBag.SelectedSpecialtyId = specialtyId;
+
             if (doctors == null || doctors.Count == 0)
             {
                 ModelState.AddModelError(string.Empty, "No doctors found.");
             }
 
-            return View(doctors);
+            return View(doctors ?? new List<GetAllDoctorVM>());
         }
+
+
+
+
         [HttpGet]
         public async Task<IActionResult> Create()
         {

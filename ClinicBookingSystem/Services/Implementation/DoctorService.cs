@@ -1,8 +1,7 @@
-﻿
-using FinalProject.BLL.Helper;
+﻿using FinalProject.BLL.Helper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
+
 
 namespace ClinicBookingSystem.Services.Implementation
 {
@@ -27,9 +26,43 @@ namespace ClinicBookingSystem.Services.Implementation
             return true;
         }
 
-        public async Task<List<GetAllDoctorVM>> GetAll()
+        #region GetAll Without Filter
+        //public async Task<List<GetAllDoctorVM>> GetAll()
+        //{
+        //    var result = await clinicDbContext.Doctors.Select(d => new GetAllDoctorVM
+        //    {
+        //        Id = d.Id,
+        //        FullName = d.FullName,
+        //        Email = d.Email,
+        //        PhoneNumber = d.PhoneNumber,
+        //        Bio = d.Bio,
+        //        ProfileImageUrl = d.ProfileImageUrl,
+        //        ConsultationDurationMinutes = d.ConsultationDurationMinutes,
+        //        IsActive = d.IsActive,
+        //        SpecialtyName = d.Specialty.Name,
+        //        SpecialtyDescription=d.Specialty.Description
+        //    }).ToListAsync();
+
+        //  return result;
+        //}
+        #endregion
+
+        public async Task<List<GetAllDoctorVM>> GetAll(string? searchName = null, int? specialtyId = null)
         {
-            var result = await clinicDbContext.Doctors.Select(d => new GetAllDoctorVM
+            var query = clinicDbContext.Doctors.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchName))
+            {
+                var term = searchName.Trim();
+                query = query.Where(d => d.FullName != null && EF.Functions.Like(d.FullName, $"%{term}%"));
+            }
+
+            if (specialtyId.HasValue && specialtyId.Value > 0)
+            {
+                query = query.Where(d => d.SpecialtyId == specialtyId.Value);
+            }
+
+            var result = await query.Select(d => new GetAllDoctorVM
             {
                 Id = d.Id,
                 FullName = d.FullName,
@@ -39,14 +72,15 @@ namespace ClinicBookingSystem.Services.Implementation
                 ProfileImageUrl = d.ProfileImageUrl,
                 ConsultationDurationMinutes = d.ConsultationDurationMinutes,
                 IsActive = d.IsActive,
+                SpecialtyId = d.SpecialtyId,
                 SpecialtyName = d.Specialty.Name,
-                SpecialtyDescription=d.Specialty.Description
+                SpecialtyDescription = d.Specialty.Description
             }).ToListAsync();
 
-          return result;
-
-
+            return result;
         }
+
+
 
         public async Task<GetAllDoctorVM?> GetById(int id)
         {
