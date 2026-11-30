@@ -16,6 +16,7 @@ namespace ClinicBookingSystem.Services.Abstraction
 
         public Task<SignInResult> LoginAsync(LoginVM user);
         Task SignOutAsync();
+        public Task<bool> SignInAsync(string email);
 
         public Task<bool> DeleteUserAsync(string userId);
         public Task<bool> AddUserToAdmin(string userId);

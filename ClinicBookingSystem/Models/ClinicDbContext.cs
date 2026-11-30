@@ -14,6 +14,7 @@ namespace ClinicBookingSystem.Models
         public DbSet<Doctor> Doctors => Set<Doctor>();
         public DbSet<AvailabilitySlot> AvailabilitySlots => Set<AvailabilitySlot>();
         public DbSet<Appointment> Appointments => Set<Appointment>();
+        public DbSet<OtpCode> OtpCodes => Set<OtpCode>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

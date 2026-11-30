@@ -88,6 +88,15 @@ namespace ClinicBookingSystem.Services.Implementation
 
             return result;
         }
+        public async Task<bool> SignInAsync(string email)
+        {
+            var user = await userManager.FindByEmailAsync(email);
+            if (user == null) return false;
+
+            await signInManager.SignInAsync(user, isPersistent: true);
+            return true;
+        }
+
 
         public async Task SignOutAsync()
         {
