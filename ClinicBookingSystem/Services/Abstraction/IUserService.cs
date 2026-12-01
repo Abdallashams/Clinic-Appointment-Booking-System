@@ -12,7 +12,7 @@ namespace ClinicBookingSystem.Services.Abstraction
 
         Task<GetApplicationUserVM?> GetUserByIdAsync(int userId);
 
-        Task CreateUserAsync(RegisterVm user);
+        //Task CreateUserAsync(RegisterVm user);
 
         public Task<SignInResult> LoginAsync(LoginVM user);
         Task SignOutAsync();
@@ -21,6 +21,8 @@ namespace ClinicBookingSystem.Services.Abstraction
         public Task<bool> DeleteUserAsync(string userId);
         public Task<bool> AddUserToAdmin(string userId);
         public Task<bool> AddUserToDoctor(string userId);
+
+        Task<(bool Succeeded, string? UserId, IEnumerable<string> Errors)> CreateRegisterUserAsync(RegisterVm model);
 
 
     }

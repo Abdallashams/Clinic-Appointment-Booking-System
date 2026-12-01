@@ -1,7 +1,8 @@
 ﻿using ClinicBookingSystem.ModelVM;
 using ClinicBookingSystem.ModelVM.User;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 
 namespace ClinicBookingSystem.Controllers
 {
@@ -9,35 +10,132 @@ namespace ClinicBookingSystem.Controllers
     {
         private readonly IUserService userService;
         private readonly IOtpService otpService;
+        private readonly IDoctorService doctorService;
+        private readonly ISpecialtyService specialtyService;
 
-        public AccountController(IUserService userService,IOtpService otpService)
+        public AccountController(IUserService userService,IOtpService otpService, IDoctorService doctorService, ISpecialtyService specialtyService)
         {
             this.userService = userService;
             this.otpService = otpService;
+            this.doctorService = doctorService;
+            this.specialtyService = specialtyService;
+        }
+
+        #region Old Registration Code (Commented Out)
+        //[HttpGet]
+        //public IActionResult Register()
+        //{
+        //    return View();
+        //}
+        //[HttpPost]
+        //public async Task<IActionResult> Register(RegisterVm user)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        try
+        //        {
+        //            await userService.CreateUserAsync(user);
+        //            return RedirectToAction("Index", "Home");
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            ModelState.AddModelError(string.Empty, ex.Message);
+        //        }
+        //    }
+        //    return View(user);
+        //}
+
+        #endregion
+
+
+
+        // Start New Registration Code
+
+        private async Task LoadSpecialtiesAsync(RegisterVm vm)
+        {
+            var items = await specialtyService.GetAllAsync();
+            vm.Specialties = items.Select(s => new SelectListItem
+            {
+                Value = s.Id.ToString(),
+                Text = s.Name
+            });
         }
 
         [HttpGet]
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
-            return View();
+            var vm = new RegisterVm();
+            await LoadSpecialtiesAsync(vm);
+            return View(vm);
         }
+
+
         [HttpPost]
-        public async Task<IActionResult> Register(RegisterVm user)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterVm vm)
         {
-            if (ModelState.IsValid)
+            vm.Role = vm.Role == "Doctor" ? "Doctor" : "Patient";
+            if (vm.Role == "Patient")
+                vm.SpecialtyId = null;
+
+            if (vm.Role == "Doctor" && !vm.SpecialtyId.HasValue)
+                ModelState.AddModelError(nameof(vm.SpecialtyId), "Please select a specialty.");
+
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    await userService.CreateUserAsync(user);
-                    return RedirectToAction("Index", "Home");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
+                await LoadSpecialtiesAsync(vm);
+                return View(vm);
             }
-            return View(user);
+
+            try
+            {
+                var (succeeded, userId, errors) = await userService.CreateRegisterUserAsync(vm);
+                if (!succeeded || string.IsNullOrEmpty(userId))
+                {
+                    foreach (var error in errors)
+                        ModelState.AddModelError(string.Empty, error);
+
+                    await LoadSpecialtiesAsync(vm);
+                    return View(vm);
+                }
+
+                if (vm.Role == "Doctor")
+                {
+                    var doctorVm = new CreateDoctorVM
+                    {
+                        FullName = vm.FullName,
+                        Email = vm.Email.Trim(),
+                        PhoneNumber = vm.PhoneNumber,
+                        SpecialtyId = vm.SpecialtyId!.Value,
+                        ConsultationDurationMinutes = 30,
+                        ApplicationUserId = userId
+                    };
+
+                    var doctorCreated = await doctorService.MakeDoctor(doctorVm);
+                    if (!doctorCreated)
+                    {
+                        await userService.DeleteUserAsync(userId);
+                        ModelState.AddModelError(string.Empty, "Could not complete doctor registration.");
+                        await LoadSpecialtiesAsync(vm);
+                        return View(vm);
+                    }
+                }
+
+                await userService.SignInAsync(vm.Email.Trim());
+                return RedirectToAction("Index", "Home");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+            }
+
+            await LoadSpecialtiesAsync(vm);
+            return View(vm);
         }
+
+
+        // end New Registration Code
+
         [HttpGet] 
         public IActionResult Login()
         {
@@ -102,6 +200,7 @@ namespace ClinicBookingSystem.Controllers
 
             return RedirectToAction("Index", "Home"); // ← same destination as your Login POST
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]

@@ -14,29 +14,61 @@ namespace ClinicBookingSystem.Services.Implementation
             this.userManager = userManager;
             this.signInManager = signInManager;
         }
-        public async Task CreateUserAsync(RegisterVm user)
+
+
+        public async Task<(bool Succeeded, string? UserId, IEnumerable<string> Errors)> CreateRegisterUserAsync(RegisterVm model)
         {
-            var newUser = new ApplicationUser
+            var normalizedRole = model.Role == "Doctor" ? "Doctor" : "Patient";
+
+            var user = new ApplicationUser
             {
-                FullName = user.FullName,
-                UserName = user.Email,
-                Email = user.Email,
-                PhoneNumber = user.PhoneNumber,
-                IsActive = user.IsActive ?? true
+                FullName = model.FullName,
+                UserName = model.Email.Trim(),
+                Email = model.Email.Trim(),
+                PhoneNumber = model.PhoneNumber,
+                EmailConfirmed = true
             };
 
-            var result = await userManager.CreateAsync(newUser,user.Password);
-
-            var roleResult = await userManager.AddToRoleAsync(newUser, "Patient");
-
-
+            var result = await userManager.CreateAsync(user, model.Password);
             if (!result.Succeeded)
-            {
-                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return (false, null, result.Errors.Select(e => e.Description));
 
-                throw new Exception($"Failed to create user: {errors}");
+            var roleResult = await userManager.AddToRoleAsync(user, normalizedRole);
+            if (!roleResult.Succeeded)
+            {
+                await userManager.DeleteAsync(user);
+                return (false, null, roleResult.Errors.Select(e => e.Description));
             }
+
+            return (true, user.Id, Enumerable.Empty<string>());
         }
+
+
+        #region Old CreateUserAsync Method
+        //public async Task CreateUserAsync(RegisterVm user)
+        //{
+        //    var newUser = new ApplicationUser
+        //    {
+        //        FullName = user.FullName,
+        //        UserName = user.Email,
+        //        Email = user.Email,
+        //        PhoneNumber = user.PhoneNumber,
+        //        IsActive = user.IsActive ?? true
+        //    };
+
+        //    var result = await userManager.CreateAsync(newUser,user.Password);
+
+        //    var roleResult = await userManager.AddToRoleAsync(newUser, "Patient"); 
+
+
+        //    if (!result.Succeeded)
+        //    {
+        //        var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+
+        //        throw new Exception($"Failed to create user: {errors}");
+        //    }
+        //}
+        #endregion
 
         public async Task<bool> DeleteUserAsync(string userId)
         {
