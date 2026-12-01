@@ -1,0 +1,235 @@
+﻿@{
+    ViewData["Title"] = "مساعد العيادة";
+}
+
+<style>
+    :root {
+        --teal: #0d9488;
+        --teal-dark: #0f766e;
+        --navy: #0f2a43;
+    }
+
+    .chat-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .chat-head h2 {
+        color: var(--navy);
+        font-weight: 700;
+        margin-bottom: .35rem;
+    }
+
+    .chat-head p {
+        color: #64748b;
+        margin-bottom: 1.25rem;
+    }
+
+    .chat-box {
+        background: #fff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 1rem;
+        height: 480px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: .6rem;
+        box-shadow: 0 2px 10px rgba(15, 42, 67, .05);
+    }
+
+    .bubble {
+        max-width: 80%;
+        padding: .65rem .9rem;
+        border-radius: 14px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .bubble-user {
+        background: var(--teal);
+        color: #fff;
+        align-self: flex-start;
+        border-bottom-right-radius: 4px;
+    }
+
+    .bubble-assistant {
+        background: #f1f5f9;
+        color: #1e293b;
+        align-self: flex-end;
+        border-bottom-left-radius: 4px;
+    }
+
+    .bubble-typing {
+        background: #f1f5f9;
+        color: #64748b;
+        align-self: flex-end;
+        border-bottom-left-radius: 4px;
+        font-style: italic;
+    }
+
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: .9rem 0;
+    }
+
+    .chip {
+        background: #f0fdfa;
+        border: 1.5px solid #99f6e4;
+        color: var(--teal-dark);
+        border-radius: 999px;
+        padding: .35rem .9rem;
+        font-size: .9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .chip:hover {
+            background: #ccfbf1;
+        }
+
+    .chat-input-row {
+        display: flex;
+        gap: .6rem;
+        margin-top: .9rem;
+    }
+
+    .chat-input {
+        flex: 1;
+    }
+
+    .btn-send {
+        background: var(--teal);
+        color: #fff !important;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: .55rem 1.3rem;
+    }
+
+        .btn-send:hover {
+            background: var(--teal-dark);
+            color: #fff !important;
+        }
+
+        .btn-send:disabled {
+            opacity: .6;
+        }
+
+    .chat-note {
+        color: #64748b;
+        font-size: .85rem;
+        margin-top: .8rem;
+    }
+</style>
+
+<div class="chat-wrap" dir="rtl" lang="ar">
+    <div class="chat-head">
+        <h2>مساعد العيادة</h2>
+        <p>اسألني عن الدكاترة، التخصصات، المواعيد، أو إزاي تحجز — وأنا أساعدك.</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="bubble bubble-assistant">أهلًا بيك في عيادة ClinicCare! اسألني عن الدكاترة، التخصصات، المواعيد، أو إزاي تحجز أو تلغي حجزك.</div>
+    </div>
+
+    <div class="chips">
+        <button type="button" class="chip" data-q="إيه التخصصات المتاحة؟">إيه التخصصات المتاحة؟</button>
+        <button type="button" class="chip" data-q="إزاي أحجز ميعاد؟">إزاي أحجز ميعاد؟</button>
+        <button type="button" class="chip" data-q="إزاي ألغي حجز؟">إزاي ألغي حجز؟</button>
+        <button type="button" class="chip" data-q="عندي صداع وحرارة، ده ممكن يكون إيه؟">عندي صداع وحرارة، ده ممكن يكون إيه؟</button>
+    </div>
+
+    <div class="chat-input-row">
+        <input type="text" id="chatInput" class="form-control chat-input"
+               placeholder="اكتب سؤالك هنا..." autocomplete="off" />
+        <button type="button" id="sendBtn" class="btn btn-send">
+            <i class="bi bi-send"></i> ابعت
+        </button>
+    </div>
+
+    <div class="chat-note">
+        المساعد بيجاوب من بيانات العيادة بس، ومش بيشخّص ولا بيوصف علاج.
+        لو عندك أعراض وعايز تعرف التخصص المناسب، روح لصفحة
+        <a asp-controller="Ai" asp-action="Suggest" style="color: var(--teal-dark); font-weight: 600;">اقترح تخصصك</a>.
+    </div>
+</div>
+
+<script>
+    (function () {
+        var chatBox = document.getElementById('chatBox');
+        var input = document.getElementById('chatInput');
+        var sendBtn = document.getElementById('sendBtn');
+        var history = []; // [{ role: 'user' | 'assistant', text: '...' }] — في المتصفح بس
+        var busy = false;
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function addBubble(role, text) {
+            var div = document.createElement('div');
+            div.className = 'bubble ' + (role === 'user' ? 'bubble-user' : 'bubble-assistant');
+            div.innerHTML = escapeHtml(text);
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return div;
+        }
+
+        function send(text) {
+            text = (text || '').trim();
+            if (!text || busy) return;
+            busy = true;
+            sendBtn.disabled = true;
+            input.value = '';
+
+            addBubble('user', text);
+            history.push({ role: 'user', text: text });
+            if (history.length > 10) history = history.slice(-10);
+
+            var typing = document.createElement('div');
+            typing.className = 'bubble bubble-typing';
+            typing.textContent = 'بيكتب...';
+            chatBox.appendChild(typing);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            fetch('@Url.Action("ChatSend", "Ai")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text, history: history })
+            })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                typing.remove();
+                var reply = (data && data.reply) ? data.reply : 'معلش، حصلت مشكلة — جرّب تاني.';
+                addBubble('assistant', reply);
+                history.push({ role: 'assistant', text: reply });
+                if (history.length > 10) history = history.slice(-10);
+            })
+            .catch(function () {
+                typing.remove();
+                addBubble('assistant', 'حصلت مشكلة في الاتصال — اتأكد من النت وجرّب تاني.');
+            })
+            .finally(function () {
+                busy = false;
+                sendBtn.disabled = false;
+                input.focus();
+            });
+        }
+
+        sendBtn.addEventListener('click', function () { send(input.value); });
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') send(input.value);
+        });
+        document.querySelectorAll('.chip').forEach(function (chip) {
+            chip.addEventListener('click', function () { send(chip.getAttribute('data-q')); });
+        });
+
+        input.focus();
+    })();
+</script>

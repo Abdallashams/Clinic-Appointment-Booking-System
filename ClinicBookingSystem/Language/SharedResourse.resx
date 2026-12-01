@@ -1110,4 +1110,31 @@
   <data name="Common_Reset" xml:space="preserve">
     <value>Reset</value>
   </data>
+  <data name="Nav_Specialty_Create" xml:space="preserve">
+    <value>Specialty</value>
+  </data>
+  <data name="Nav_Specialty" xml:space="preserve">
+    <value>Specialty</value>
+  </data>
+  <data name="Day_Sunday" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="Day_Monday" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="Day_Tuesday" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="Day_Wednesday" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="Day_Thursday" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="Day_Friday" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="Day_Saturday" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
 </root>

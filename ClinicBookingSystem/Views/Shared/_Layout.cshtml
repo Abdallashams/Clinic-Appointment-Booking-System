@@ -29,6 +29,48 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Home.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/ClinicBookingSystem.styles.css" asp-append-version="true" />
+    <style>
+        .chat-fab {
+            position: fixed;
+            bottom: 24px;
+            inset-inline-end: 24px;
+            z-index: 1050;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #0d9488;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 6px 18px rgba(13, 148, 136, .45);
+            text-decoration: none;
+            transition: transform .15s ease, background .15s ease;
+            animation: chat-fab-pulse 2.4s ease-out infinite;
+        }
+
+            .chat-fab:hover {
+                background: #0f766e;
+                color: #fff;
+                transform: scale(1.07);
+            }
+
+        @@keyframes chat-fab-pulse {
+            0% {
+                box-shadow: 0 6px 18px rgba(13, 148, 136, .45), 0 0 0 0 rgba(13, 148, 136, .35);
+            }
+
+            70% {
+                box-shadow: 0 6px 18px rgba(13, 148, 136, .45), 0 0 0 14px rgba(13, 148, 136, 0);
+            }
+
+            100% {
+                box-shadow: 0 6px 18px rgba(13, 148, 136, .45), 0 0 0 0 rgba(13, 148, 136, 0);
+            }
+        }
+        
+    </style>
 </head>
 <body>
     <header class="topbar">
@@ -90,64 +132,67 @@
                                 <a class="nav-link text-nowrap @(active("Appointment", "Index"))" asp-area="" asp-controller="Appointment" asp-action="Index">@L["Nav_AllAppointments"]</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link text-nowrap @(active("Specialty", "Create"))" asp-area="" asp-controller="Specialty" asp-action="Create">@L["Nav_Specialty"]</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-nowrap @(active("AvailabilitySlot", "Create"))"
                                    asp-area="" asp-controller="AvailabilitySlot" asp-action="Create">@L["Nav_AddDoctorSlot"]</a>
                             </li>
                         }
                     </ul>
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
-                               href="#"
-                               id="languageDropdown"
-                               role="button"
-                               data-bs-toggle="dropdown"
-                               aria-expanded="false">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                           href="#"
+                           id="languageDropdown"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
 
-                                <i class="bi bi-translate"></i>
-                                <span>@L["Nav_Language"]</span>
-                            </a>
+                            <i class="bi bi-translate"></i>
+                            <span>@L["Nav_Language"]</span>
+                        </a>
 
-                            <ul class="dropdown-menu dropdown-menu-end language-menu"
-                                aria-labelledby="languageDropdown">
+                        <ul class="dropdown-menu dropdown-menu-end language-menu"
+                            aria-labelledby="languageDropdown">
 
-                                <li>
-                                    <a class="dropdown-item language-option d-flex align-items-center gap-3"
-                                       href="@Url.Action("SetLanguage", "Home", new
-                                       {
-                                           culture = "en-US",
-                                           returnUrl = Context.Request.Path + Context.Request.QueryString
-                                       })">
-
-
-
-                                        <span>English</span>
-                                        @if (System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("en"))
-                                        {
-                                            <i class="bi bi-check2 ms-auto text-primary"></i>
-                                        }
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a class="dropdown-item language-option d-flex align-items-center gap-3"
-                                       href="@Url.Action("SetLanguage", "Home", new
-                                       {
-                                           culture = "ar-EG",
-                                           returnUrl = Context.Request.Path + Context.Request.QueryString
-                                       })">
+                            <li>
+                                <a class="dropdown-item language-option d-flex align-items-center gap-3"
+                                   href="@Url.Action("SetLanguage", "Home", new
+                                   {
+                                       culture = "en-US",
+                                       returnUrl = Context.Request.Path + Context.Request.QueryString
+                                   })">
 
 
-                                        <span>العربية</span>
-                                        @if (System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar"))
-                                        {
-                                            <i class="bi bi-check2 ms-auto text-primary"></i>
-                                        }
-                                    </a>
-                                </li>
-                            </ul>
 
-                        </li>
+                                    <span>English</span>
+                                    @if (System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("en"))
+                                    {
+                                        <i class="bi bi-check2 ms-auto text-primary"></i>
+                                    }
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item language-option d-flex align-items-center gap-3"
+                                   href="@Url.Action("SetLanguage", "Home", new
+                                   {
+                                       culture = "ar-EG",
+                                       returnUrl = Context.Request.Path + Context.Request.QueryString
+                                   })">
+
+
+                                    <span>العربية</span>
+                                    @if (System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ar"))
+                                    {
+                                        <i class="bi bi-check2 ms-auto text-primary"></i>
+                                    }
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
                     <ul class="navbar-nav align-items-lg-center">
                         @if (SignInManager.IsSignedIn(User))
                         {
@@ -221,6 +266,16 @@
             </div>
         </div>
     </footer>
+
+    @* زر الشات العائم — ظاهر في كل الصفحات وبيودي على /Ai/Chat.
+       مخفي في صفحة الشات نفسها عشان ميبقاش زرار بيودي لنفس الصفحة. *@
+    @if (!(currentController == "Ai" && currentAction == "Chat"))
+    {
+        <a asp-controller="Ai" asp-action="Chat" class="chat-fab" title="مساعد العيادة" aria-label="مساعد العيادة">
+            <i class="bi bi-chat-dots-fill"></i>
+        </a>
+    }
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

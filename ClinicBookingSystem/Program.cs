@@ -1,9 +1,10 @@
-using ClinicBookingSystem.Language;
 using ClinicBookingSystem.Services.Implementation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using ClinicBookingSystem.Language;
+
 
 namespace ClinicBookingSystem
 {
@@ -15,6 +16,7 @@ namespace ClinicBookingSystem
 
 
             //LCALIZATION   
+            builder.Services.AddLocalization();
             builder.Services.AddControllersWithViews()
            .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)
             .AddDataAnnotationsLocalization(options =>
@@ -27,7 +29,7 @@ namespace ClinicBookingSystem
 
             builder.Services.AddDbContext<ClinicDbContext>(options =>
                 options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("ConnectionStrings")
+                    builder.Configuration.GetConnectionString("DefaultConnection")
                 ));
 
 
@@ -67,6 +69,8 @@ namespace ClinicBookingSystem
             builder.Services.AddScoped<IAppointmentService, AppointmentService>();
             builder.Services.AddScoped<IOtpService, OtpService>();
             builder.Services.AddScoped<IEmailService, EmailService>();
+            builder.Services.AddScoped<IClinicChatService, ClinicChatService>();
+            builder.Services.AddHttpClient<IClinicChatService, ClinicChatService>();
 
 
 
