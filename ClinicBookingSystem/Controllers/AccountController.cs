@@ -22,6 +22,7 @@ namespace ClinicBookingSystem.Controllers
             return View();
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterVm user)
         {
             if (ModelState.IsValid)
@@ -29,7 +30,15 @@ namespace ClinicBookingSystem.Controllers
                 try
                 {
                     await userService.CreateUserAsync(user);
-                    return RedirectToAction("Index", "Home");
+
+                    
+                    var (sent, error) = await otpService.RequestCodeAsync(user.Email);
+                    if (!sent)
+                    {
+                      
+                        TempData["OtpInfo"] = error ?? "We couldn't send the email. Check the SMTP settings and try again.";
+                    }
+                    return RedirectToAction(nameof(VerifyOtp), new { email = user.Email });
                 }
                 catch (Exception ex)
                 {
