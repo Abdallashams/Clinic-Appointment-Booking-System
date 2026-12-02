@@ -120,36 +120,78 @@ namespace ClinicBookingSystem.Services.Implementation
             };
         }
 
+        #region MakeDoctor Method (Old Version)
+        //public async Task<bool> MakeDoctor(CreateDoctorVM createDoctorVM)
+        //{
+        //    var user = await clinicDbContext.Users
+        //        .FirstOrDefaultAsync(u => u.Email == createDoctorVM.Email);
+
+        //    var Doctor = new Doctor
+        //    {
+        //        FullName = createDoctorVM.FullName,
+        //        Email = createDoctorVM.Email,
+        //        PhoneNumber = createDoctorVM.PhoneNumber,
+        //        Bio = createDoctorVM.Bio,
+        //        ConsultationDurationMinutes = createDoctorVM.ConsultationDurationMinutes,
+        //        SpecialtyId = createDoctorVM.SpecialtyId,
+        //        ProfileImageUrl = Upload.UploadFile("Files", createDoctorVM.ProfileImage),
+        //        ApplicationUserId = user?.Id
+        //    };
+
+        //    var result = await clinicDbContext.Doctors.AddAsync(Doctor);
+        //    if (result != null)
+        //    {
+        //        await clinicDbContext.SaveChangesAsync();
+
+        //        if (user != null)
+        //        {
+        //            await userManager.AddToRoleAsync(user, "Doctor");
+        //        }
+        //        return true;
+        //    }
+        //    return false;
+        //}
+        #endregion
+
+
         public async Task<bool> MakeDoctor(CreateDoctorVM createDoctorVM)
         {
-            var user = await clinicDbContext.Users
-                .FirstOrDefaultAsync(u => u.Email == createDoctorVM.Email);
+            var user = !string.IsNullOrWhiteSpace(createDoctorVM.ApplicationUserId)
+                ? await clinicDbContext.Users.FirstOrDefaultAsync(u => u.Id == createDoctorVM.ApplicationUserId)
+                : await clinicDbContext.Users.FirstOrDefaultAsync(u => u.Email == createDoctorVM.Email);
 
-            var Doctor = new Doctor
+            if (user == null)
+                return false;
+
+            var doctor = new Doctor
             {
                 FullName = createDoctorVM.FullName,
                 Email = createDoctorVM.Email,
                 PhoneNumber = createDoctorVM.PhoneNumber,
                 Bio = createDoctorVM.Bio,
-                ConsultationDurationMinutes = createDoctorVM.ConsultationDurationMinutes,
+                ConsultationDurationMinutes = createDoctorVM.ConsultationDurationMinutes > 0
+                    ? createDoctorVM.ConsultationDurationMinutes
+                    : 30,
                 SpecialtyId = createDoctorVM.SpecialtyId,
-                ProfileImageUrl = Upload.UploadFile("Files", createDoctorVM.ProfileImage),
-                ApplicationUserId = user?.Id
+                ProfileImageUrl = createDoctorVM.ProfileImage != null
+                    ? Upload.UploadFile("Files", createDoctorVM.ProfileImage)
+                    : string.Empty,
+                ApplicationUserId = user.Id,
+                IsActive = true
             };
 
-            var result = await clinicDbContext.Doctors.AddAsync(Doctor);
-            if (result != null)
-            {
-                await clinicDbContext.SaveChangesAsync();
+            await clinicDbContext.Doctors.AddAsync(doctor);
+            var saved = await clinicDbContext.SaveChangesAsync();
 
-                if (user != null)
-                {
-                    await userManager.AddToRoleAsync(user, "Doctor");
-                }
+            if (saved > 0)
+            {
+                await userManager.AddToRoleAsync(user, "Doctor");
                 return true;
             }
+
             return false;
         }
+
 
         public async Task<bool> ToggleActive(int id)
         {

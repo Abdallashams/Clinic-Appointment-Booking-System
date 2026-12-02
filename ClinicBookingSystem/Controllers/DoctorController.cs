@@ -90,6 +90,7 @@ namespace ClinicBookingSystem.Controllers
                 return View(model);
             }
         }
+
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {

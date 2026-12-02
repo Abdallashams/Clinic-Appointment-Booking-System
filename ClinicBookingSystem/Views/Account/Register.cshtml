@@ -236,6 +236,9 @@
                             <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                         </div>
 
+                        
+
+
                         <div class="col-12">
                             <label asp-for="Email" class="form-label">Email Address <span class="req">*</span></label>
                             <div class="input-ico">
@@ -244,7 +247,31 @@
                             </div>
                             <span asp-validation-for="Email" class="text-danger"></span>
                             <div class="form-text">A Gmail address is required for this system.</div>
+                            </div>                     
+                        <div class="col-12">
+                            <label asp-for="Role" class="form-label">Register as <span class="req">*</span></label>
+                            <div class="role-pills">
+                                <label class="role-pill">
+                                    <input type="radio" asp-for="Role" value="Patient" checked="@(Model?.Role != "Doctor")" />
+                                    <span class="pill"><i class="bi bi-person-heart"></i> Patient</span>
+                                </label>
+                                <label class="role-pill">
+                                    <input type="radio" asp-for="Role" value="Doctor" checked="@(Model?.Role == "Doctor")" />
+                                    <span class="pill"><i class="bi bi-person-badge"></i> Doctor</span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="Role" class="text-danger"></span>
                         </div>
+                        <div class="col-12 @(Model?.Role == "Doctor" ? "" : "d-none")" id="specialtyContainer">
+                            <label asp-for="SpecialtyId" class="form-label">Specialty <span class="req">*</span></label>
+                            <select asp-for="SpecialtyId" asp-items="Model?.Specialties" class="form-select">
+                                <option value="">-- Select Specialty --</option>
+                            </select>
+                            <span asp-validation-for="SpecialtyId" class="text-danger"></span>
+                        </div>
+
+
+
 
                         <div class="col-md-6">
                             <label asp-for="Password" class="form-label">Password <span class="req">*</span></label>
@@ -266,7 +293,8 @@
                             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                         </div>
 
-                        <div class="col-12">
+                        @* 
+                            <div class="col-12">
                             <label class="form-label">Register as</label>
                             <div class="role-pills">
                                 <label class="role-pill">
@@ -275,7 +303,8 @@
                                 </label>
                             </div>
                             <span asp-validation-for="Roles" class="text-danger"></span>
-                        </div>
+                        </div> 
+                        *@
 
                         <div class="col-12 mt-4">
                             <button type="submit" class="btn-submit">
@@ -337,6 +366,30 @@
                 label.style.color = colors[score] || '';
             });
         })();
+
+
+        // Show / hide specialty select based on role
+                (function () {
+            var roleInputs = document.querySelectorAll('input[name="Role"]');
+            var specialtyContainer = document.getElementById('specialtyContainer');
+            var specialtySelect = document.getElementById('SpecialtyId');
+            if (!roleInputs.length || !specialtyContainer) return;
+
+            function toggleSpecialty() {
+                var selected = document.querySelector('input[name="Role"]:checked');
+                var isDoctor = selected && selected.value === 'Doctor';
+                specialtyContainer.classList.toggle('d-none', !isDoctor);
+                if (!isDoctor && specialtySelect) {
+                    specialtySelect.value = '';
+                }
+            }
+
+            roleInputs.forEach(function (radio) {
+                radio.addEventListener('change', toggleSpecialty);
+            });
+            toggleSpecialty();
+        })();
+
     </script>
 </body>
 </html>

@@ -10,6 +10,7 @@ namespace ClinicBookingSystem
 {
     public class Program
     {
+
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
@@ -72,7 +73,7 @@ namespace ClinicBookingSystem
             builder.Services.AddScoped<IClinicChatService, ClinicChatService>();
             builder.Services.AddHttpClient<IClinicChatService, ClinicChatService>();
 
-
+      
 
             var app = builder.Build();
 
@@ -85,6 +86,7 @@ namespace ClinicBookingSystem
                     app.UseHsts();
                     app.UseHttpsRedirection();
                 }
+
 
 
                 app.UseStaticFiles();

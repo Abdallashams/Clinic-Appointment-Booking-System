@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+
 
 namespace ClinicBookingSystem.ModelVM.User
 {
@@ -26,5 +27,17 @@ namespace ClinicBookingSystem.ModelVM.User
         public string? ConfirmPassword { get; set; }
         public bool? IsActive { get; set; }= true;
         public List<string>? Roles { get; set; } = new List<string>();
+
+         // New Start 
+
+        [Required]
+        [Display(Name = "Role")]
+        public string Role { get; set; } = "Patient";
+
+        [Display(Name = "Specialty")]
+        public int? SpecialtyId { get; set; }
+
+        public IEnumerable<SelectListItem> Specialties { get; set; } = Enumerable.Empty<SelectListItem>();
+
     }
 }
